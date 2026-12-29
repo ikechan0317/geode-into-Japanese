@@ -7,7 +7,7 @@
 	"name": "Translate into Japanese",
 	"version": "v1.0.0",
 	"developer": "myname",
-	"description": "エディターのトリガー説明に日本語訳を付けます。",
+	"description": "エディターの英語のトリガー説明を日本語で表示します。",
 	"resources": {
 		"files": [
 			"resources/ja.json"
