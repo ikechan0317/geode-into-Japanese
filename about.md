@@ -1,4 +1,4 @@
-# Trigger Japanese
+# Translate into Japanese
 
 エディターでトリガーの説明（i ボタン）を開くと、日本語訳を表示します。
 

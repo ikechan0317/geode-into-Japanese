@@ -4,7 +4,7 @@
 		"android": "2.2091"
 	},
 	"id": "myname.trigger-ja",
-	"name": "Trigger Japanese",
+	"name": "Translate into Japanese",
 	"version": "v1.0.0",
 	"developer": "myname",
 	"description": "エディターのトリガー説明に日本語訳を付けます。",
