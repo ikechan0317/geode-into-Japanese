@@ -1,0 +1,37 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"android": "2.2091"
+	},
+	"id": "myname.trigger-ja",
+	"name": "Trigger Japanese",
+	"version": "v1.0.0",
+	"developer": "myname",
+	"description": "エディターのトリガー説明に日本語訳を付けます。",
+	"resources": {
+		"files": [
+			"resources/ja.json"
+		]
+	},
+	"settings": {
+		"auto-show": {
+			"type": "bool",
+			"name": "日本語を自動で開く",
+			"description": "説明を開いた時に日本語訳も一緒に開きます。",
+			"default": true
+		},
+		"font-size": {
+			"type": "int",
+			"name": "文字の大きさ",
+			"default": 12,
+			"min": 9,
+			"max": 20
+		},
+		"log-missing": {
+			"type": "bool",
+			"name": "未翻訳の説明をログに残す",
+			"description": "訳が無かった英語の説明をGeodeのログに出力します。",
+			"default": false
+		}
+	}
+}

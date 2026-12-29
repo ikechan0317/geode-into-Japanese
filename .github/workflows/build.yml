@@ -1,0 +1,99 @@
+name: Build Geode Mod (Android)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [Android32, Android64]
+    steps:
+      - uses: actions/checkout@v7
+
+      # mod.json の "geode" を、ビルドに使う最新リリースの版に合わせる
+      - name: Sync geode version in mod.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(gh api repos/geode-sdk/geode/releases/latest --jq .tag_name | sed 's/^v//')
+          echo "Geode latest release: $V"
+          jq --arg v "$V" '.geode = $v' mod.json > mod.tmp
+          mv mod.tmp mod.json
+
+      - name: Build the mod
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          combine: true
+          target: ${{ matrix.target }}
+
+  package:
+    name: Package builds
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      contents: write
+    steps:
+      - uses: geode-sdk/build-geode-mod/combine@main
+        id: combine
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Build Output
+          path: ${{ steps.combine.outputs.build-output }}
+
+      # スマホから直接ダウンロードできるよう、Releases にも置く
+      - name: Publish to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUT: ${{ steps.combine.outputs.build-output }}
+        run: |
+          FILES=$(find "$OUT" -type f -name '*.geode')
+          echo "Found: $FILES"
+          gh release delete latest-build --cleanup-tag --yes --repo "$GITHUB_REPOSITORY" || true
+          gh release create latest-build $FILES \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --prerelease \
+            --title "Latest build" \
+            --notes "Built from commit $GITHUB_SHA"
+
+  # ビルドが失敗したとき、エラーの部分を build-log ブランチに保存する
+  report:
+    name: Save failure log
+    runs-on: ubuntu-latest
+    needs: [build, package]
+    if: failure()
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Save log to build-log branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          : > full.log
+          for ID in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" --jq '.jobs[] | select(.conclusion=="failure") | .id'); do
+            echo "##### job $ID" >> full.log
+            gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$ID/logs" >> full.log 2>&1 || echo "(could not download log)" >> full.log
+          done
+          grep -n -i -E "error|fatal|undefined reference|cannot|failed" full.log | tail -n 120 > errors.txt || true
+          tail -n 200 full.log > tail.log
+          mkdir ../out && cp errors.txt tail.log ../out/
+          git checkout --orphan build-log
+          git rm -rf . > /dev/null 2>&1 || true
+          cp ../out/errors.txt ../out/tail.log .
+          git add errors.txt tail.log
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -m "Build log for run $GITHUB_RUN_ID"
+          git push --force origin build-log
