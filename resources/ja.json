@@ -1,130 +1,934 @@
 [
-{"en": "moves a group of objects to another position", "ja": "グループのオブジェクトを別の位置へ移動します。\nEasing：移動の緩急を変えます。\nTarget Mode：別のグループの位置へ移動します。\nDirection Mode：別のグループの方向へ移動します。上の2つでは Dynamic Mode を使うと位置がリアルタイムで更新されます。\nSmall Step：ステップを実際の数値にします（1マス=10ではなく30）。"},
-{"en": "rotates a group of objects a given amount", "ja": "グループのオブジェクトを指定した角度だけ回転させます。\nTarget Group ID：回転させるグループ。\nCenter Group ID：回転の中心。\nAim Mode：指定したオブジェクトの方を向くように回転します。\nFollow Mode：指定したオブジェクトの回転に追従します。上の2つでは Dynamic Mode を使うと位置がリアルタイムで更新されます。\nMove Time を -1 にすると無限に動作します。"},
-{"en": "scales a specific target group id", "ja": "指定した Target Group ID を拡大・縮小します。\nCenter Group ID：中心にするオブジェクト。未指定なら各オブジェクトがそれぞれの中心を使います。\nDuration：拡大・縮小にかける時間。\nDiv by Value X/Y：現在の大きさを値で割ります。\nOnly Move：拡大したかのように位置だけを動かします。\nRelative Rotation：X軸とY軸も回転させます。\nRelative Scale：基準オブジェクトをもとに拡大します。"},
-{"en": "changes the opacity of a group", "ja": "グループの不透明度を変更します。グループ内に不透明度を持つカラーチャンネルのオブジェクトがある場合、値は掛け合わされます。"},
-{"en": "toggles off a group of objects", "ja": "グループのオブジェクトをオフにします。\nActivate Group を使うと、代わりにオンにします。\nオフのオブジェクトは見えず、触れることもできません。\nオフのトリガーは作動しません。"},
-{"en": "activates other triggers simultaneously", "ja": "X座標に関係なく、他のトリガーを同時に作動させます。対象のトリガーには Group ID を設定し、Spawn Trigger を有効にする必要があります。\nPreview Disable：エディターでテストプレイしていない時は作動しません。\nSpawn Ordered：左から右の順に起動します。\nリマップ（2ページ目）を使うと、Spawnの構成を別のグループ向けに流用できます。"},
-{"en": "stops triggers from being active permanently", "ja": "トリガーの動作を完全に停止します。\nTargetID：停止したいトリガーに付けたグループを指定します。グループ内の一部だけ止めたい場合は Control ID を使います。\nヒント：Group ID と違い、Control ID はリマップできます。\nPause/Resume が使えるのは Pulse, Col, Alpha, Move, Rotate, Scale, Spawn, Follow, FollowPY, ADVFollow です。"},
-{"en": "applies a temporary color effect", "ja": "グループやチャンネルに一時的な色の効果をかけます。どちらにかけるかは Target Type で設定します。\nグループの場合はメイン色とディテール色を切り替えられます。\nColor Mode：選んだ色に染めます。\nHSV Mode：元の色の色相・彩度・明度を変えます。\nExclusive：作動時に同じIDを使う他のPulseをすべて無効にします（エディターでは確認できません）。"},
-{"en": "change the attributes of a color channel", "ja": "カラーチャンネルの設定を変更します。各チャンネルは Color ID で区別され、999まであります。\n設定したチャンネルは、好きなオブジェクトに割り当てられます。\nCopy Color：別のチャンネルの色を引き継ぎます。"},
-{"en": "make a group of objects follow a target object", "ja": "グループのオブジェクトを、対象オブジェクトの動きに追従させます。\nTarget Group ID は追従する側のグループで、Follow Group ID のオブジェクトを追います。Follow側のグループはオブジェクト1個だけにするか、グループ親（group parent）を設定してください。"},
-{"en": "make a group of objects follow the player's y position", "ja": "グループのオブジェクトを、プレイヤーのY座標に追従させます。\nSpeed：追いつく速さ。1.0なら瞬時に追従します。\nMax Speed：移動の最高速度を制限します。"},
-{"en": "makes a group of objects follow an object", "ja": "グループのオブジェクトをあるオブジェクトに追従させます。\nP1・P2でプレイヤー、Cで画面中央を追うこともできます。\n他の設定は別のページにあります。Preからプリセットも使えます。\nこれは上級者向けトリガーです。詳しくはエディターガイドを見てください。"},
-{"en": "lets you change the target of an active advanced follow", "ja": "作動中の Advanced Follow トリガーの追従先を変更します。\nTarget GID：Follow GID を追うオブジェクト。\nP1・P2でプレイヤー、Cで画面中央を追うこともできます。\n詳しくはエディターガイドを見てください。"},
-{"en": "lets you change the attributes of an active advanced follow", "ja": "作動中の Advanced Follow トリガーの設定を変更します。\nTarget GID：追従しているオブジェクト。\nX and Y Only：変更を片方の軸に限定します。\nMod X and Y：各軸の動きを調整します。\nSpeed：速度を調整します。\nDir：向きを調整します。\n詳しくはエディターガイドを見てください。"},
-{"en": "sets up a keyframe animation", "ja": "Animation Group ID を使ってキーフレームアニメーションを設定します。\nTarget ID：Keyframeトリガーで指定した対象とは別の対象を指定します。\nアニメーション自体は Keyframe トリガーで作ります。\n拡大と回転の中心は各オブジェクトが自分で決めますが、Parent ID で指定もできます。\n2ページ目でキーフレームの流れに補正をかけられます。"},
-{"en": "groupid needs to contain a group parent", "ja": "GroupID にはグループ親（group parent）が必要です。\nDuration：次のキーフレームまでの時間。\nx360：次のキーフレームまでに何回転するか。\nCCW/CW：回転方向を固定します。\nSpawnGID：このキーフレームでグループを起動します。\nProx：キーフレームに近づいた時にグループを起動します。\nCurve：次のキーフレームまで3次補間で曲線にします。\nClose Loop：最後の後に最初へ戻ります。\nPreview Art：アイコンの代わりに Group ID をプレビューします。\nRef Only：中間フレームとしてのみ使います。\nEven：間隔の時間=Duration÷キーフレーム数。\nDist：間隔の時間=距離÷キーフレーム数。"},
-{"en": "animates certain objects", "ja": "特定のオブジェクトをアニメーションさせます。Animate On Trigger のオブジェクトを作動させるのにも使えます。\nAnimation ID で再生するアニメーションを指定します（番号の一覧は閉じて原文を確認してください）。"},
-{"en": "disable anim shine removes the white flash", "ja": "Disable Anim Shine：一部のアニメーションオブジェクトで開始時に出る白いフラッシュを消します。\nUse Speed：アニメーション速度を指定します。\nAnimate On Trigger：Animateトリガーで開始するようにします。\nOnly If Active：オブジェクトがアクティブな時だけ動作します。\nSingle Frame：アニメーションの特定の1コマを選びます。\nOffset Anim：Single Frame の値だけアニメーションをずらします。"},
-{"en": "triggers one of several groups randomly", "ja": "複数のグループからランダムに1つを起動します。Chance はそのグループの選ばれやすさです。各グループの確率（%）は、Chance を全Chanceの合計で割って計算します。"},
-{"en": "triggers one of two groups randomly", "ja": "2つのグループのどちらかをランダムに起動します。\nChance：1つ目のグループが起動する確率。\n例：80%にすると、Group ID 1 が80%、Group ID 2 が20%の確率で起動します。"},
-{"en": "activates a sequence of triggers", "ja": "トリガーを順番に作動させます。呼ばれるたびに1段階ずつ進みます。\nGroupID は Count で指定した回数だけ呼ばれます。\nMinInt：各段階の最小間隔。\nMode Stop：最後で止まります。\nMode Loop：最後まで行くと最初に戻ります。\nMode Last：最後以降は最後のグループを呼びます。\nReset Full / Reset Step：一定時間作動がないと順番を戻します。"},
-{"en": "activates a group when the player collides with the hitbox", "ja": "プレイヤーが当たり判定に触れるとグループを起動します。\nState On：入った時に起動。\nState Off：出た時に起動。"},
-{"en": "disables group id if the player clicks within the hitbox", "ja": "当たり判定内でプレイヤーがクリックすると Group ID を無効にします。\nActivate Group を使うと、代わりに有効化して起動します。\nClaim Touch：そのクリックでのジャンプ、リング、クリックの先行入力を無効にします。\nSpawn Only：オン・オフを切り替えず、起動だけします。"},
-{"en": "toggles a group of objects when the player clicks", "ja": "プレイヤーがクリックするとグループのオン・オフを切り替えます。\nSpawnトリガーとしても働きます。\n標準ではクリックのたびにオンとオフが交互に切り替わります。Toggle On / Off でどちらか一方に限定できます。\nHold Mode：クリックではなく、押している間と離した時で切り替えます。\nDual Mode：プレイヤー2のクリックを無視します。"},
-{"en": "disables target id when collision blocks using", "ja": "BlockA ID と BlockB ID の Collision Block が衝突すると Target ID を無効にします。条件は常に確認されます。どちらか一方は Dynamic Block を有効にしてください。\nActivate Group：代わりに有効化して起動します。\nP1・P2：そのプレイヤーが BlockB ID に触れると作動します。\nPP：両プレイヤー同士が衝突すると作動します。\nTrigger On Exit：衝突の開始時ではなく、離れた時に作動します。"},
-{"en": "activates a group when collision blocks using", "ja": "BlockA ID と BlockB ID の Collision Block が衝突しているかどうかでグループを起動します。確認は作動した瞬間の1回だけです。どちらか一方は Dynamic Block を有効にしてください。\nTrue ID：衝突していれば起動。\nFalse ID：衝突していなければ起動。\nP1・P2：そのプレイヤーが BlockB ID に触れているかで判定します。\nPP：両プレイヤー同士の衝突で判定します。"},
-{"en": "used for collision and instant collision", "ja": "Collision と Instant Collision トリガーで使います。\n他のブロックと衝突させたい場合は Dynamic Block を有効にします。Dynamic Block は近くの Collision Block との衝突を確認します。"},
-{"en": "disable objects using target id when an item id", "ja": "Item ID が Target Count に達すると、Target ID のオブジェクトを無効にします。条件は常に確認されます。\nActivate Group：代わりに有効化して起動します。\nMulti Activate：何度でも作動できるようにします。"},
-{"en": "disables objects using target id when an item id", "ja": "Item ID と Target Count を比べて、Target ID のオブジェクトを無効にします。確認はトリガー作動時の1回だけです。\nEquals / Larger / Smaller：使う条件を指定します。\nActivate Group：代わりに有効化して起動します。"},
-{"en": "changes the value of an item id", "ja": "Item ID の現在の値に Count を足して変更します。\nMultiply / Divide：足し算の代わりに掛け算・割り算をします。\nOverride：現在の値を使わず、指定した値に置き換えます。"},
-{"en": "sets the object to be a pickup collectable", "ja": "オブジェクトを ItemID 用の収集アイテムにします。\nPoints：取った時に ItemID の数が増える量。\nToggle Trigger：取った時に指定グループを切り替え・起動します。\nParticle：取った時に出すカスタムパーティクルを指定します。\nNo Anim：取得アニメーションを無くします。"},
-{"en": "displays a set counter value", "ja": "設定に応じてカウンターの値を表示します。標準では Item ID を表示します。\nTime Counter：タイマーとして表示します。\nMainTime：正確なゲーム内時間を表示します。\nPoints：連動した収集アイテムの値を表示します。\nAttempts：現在の試行回数を表示します。\nLeft / Right Align：表示の揃え方を変えます。"},
-{"en": "lets you set itemid to be persistent", "ja": "ItemID を永続（Persistent）にします。死んでもリセットされず、レベルを抜けた時だけリセットされます。\nTargetAll：すべての永続 Item ID が対象です。\nReset：対象アイテムを0に戻します。"},
-{"en": "activates trueid or falseid based on comparison", "ja": "ItemID1 と ItemID2 を比較して TrueID か FalseID を起動します。\n種類は Item, Timer, Points, Time, Att から指定します。\nMod1 と Mod2 は2つの Item ID にかける値です。\n1つ目の演算ボタンは ItemID1 と Mod1 の計算、2つ目は ItemID2 側の計算を決めます。\n3つ目は2つの値の比較方法です。\n4・5番目のボタンで値を正や負に固定できます。\nTol：判定に許す誤差。\nNA を押すと丸め方を切り替えます。"},
-{"en": "edits target itemid using operations", "ja": "ItemID1 と ItemID2 の計算で Target ItemID を書き換えます。\n種類は Item, Timer, Points, Time, Att から指定します。\n1つ目の演算ボタンは対象への適用方法。\n2つ目は2つの元IDどうしの計算。\n3つ目は Mod を式にどう使うかを決めます。\n4・5番目のボタンで値を正や負に固定できます。\nNA を押すと丸め方を切り替えます。"},
-{"en": "activates objects using targetid when a specific targettime", "ja": "ItemID で指定したタイマーが TargetTime に達すると、TargetID のオブジェクトを起動します。"},
-{"en": "these function as an in-game timer", "ja": "ItemID を使うゲーム内タイマーです。\nTargetID：StopTime に達すると起動します。\nTimeMod：タイマーに掛ける倍率（負の値も可）。\nStartPaused：別の Time トリガーで動かすまで開始時間のまま停止します。"},
-{"en": "lets you warp all time a given amount", "ja": "時間の進み方全体を指定した量だけ変えます。\n（原文の冗談：ザ・ワールドをやるには、まだ設定を増やす必要があります…）"},
-{"en": "resets certain objects", "ja": "Group ID で指定した収集アイテムやチェックポイントなどをリセットします。リセットされたものは再び出現し、また取れるようになります。"},
-{"en": "target id will be spawn triggered when collected", "ja": "取得した時に Target ID が起動されます。"},
-{"en": "works like a toggle + spawn trigger", "ja": "プレイヤーが死んだ時に作動する Toggle + Spawn トリガーのようなものです。\nStopトリガーで無効にできます。"},
-{"en": "activates group id upon a specified player action", "ja": "指定したプレイヤーの動作で Group ID を起動します。右上のメニューから1つ以上選びます。\nExtra ID：対応するオブジェクトに触れた場合だけ作動します（例：Material ID が一致）。\nExtra ID2：0=両方、1=P1、2=P2"},
-{"en": "triggered on very small distances", "ja": "小さな階段を下りる時のような、ごく短い距離で発生します。"},
-{"en": "triggered when the player head collides", "ja": "プレイヤーの頭がブロックにぶつかった時に発生します。"},
-{"en": "controls player p1 or p2 behavior", "ja": "P1 または P2 の挙動を指定した設定で操作します。\nStop Slide：力を加えた後の滑りを止めます。"},
-{"en": "lets you change various options", "ja": "いろいろなオプションを変更します。\nStreak Additive：プレイヤーの軌跡とパーティクルの加算合成を切り替えます。\nUnlink Dual Gravity：デュアルの2人が別々に重力を変えられます（標準では同時に切り替わります）。\nDisable P1 / P2 Controls：プレイヤーごとに操作を切り替えます。\nAudio on Death：死んだ後も音楽と効果音を再生し続けます。\nBoost Slide：力を加えた後の滑りを大きくします。"},
-{"en": "changes the gameplay gravity", "ja": "ゲームプレイの重力を変更します。\nP1はプレイヤー1、P2はプレイヤー2。\nPT：このトリガーに触れたプレイヤーが対象です。"},
-{"en": "velmod modifies the velocity after switching rotation", "ja": "VelMod：回転を切り替えた後の速度を調整します。\nOverride Velocity：掛け算ではなく速度を直接指定します。\nChange Channel：回転後に移るチャンネルを指定します。あるチャンネルのトリガーは、プレイヤーがそのチャンネルにいる時だけ作動します。Channel Only でゲームプレイの回転を除外できます。\nRotate Gameplay トリガーの向きで、チャンネル内のトリガーの順番が決まります。上向きならY値の小さい順、右向きならX値の小さい順です。\nInstant Offset：逆方向へ切り替える時にカメラを瞬時に更新します。"},
-{"en": "speed changes the speed of the dash", "ja": "Speed：ダッシュの速さ。\nEnd Boost：ダッシュが終わる時にかかる力。\nMax Duration：この時間が過ぎると自動でダッシュを終了します。\nAllow Collide：衝突してもダッシュが終わりません。\nStop Slide：終了後の勢いを抑えます。"},
-{"en": "force is how much force is applied", "ja": "Force：プレイヤーが触れた時にかかる力の大きさ。\nForce ID が同じブロックの力は重複しません。\nRelative：プレイヤーと中心の角度で力の向きが決まります。\nUseRange：プレイヤーの位置に応じて力の範囲を設定します。範囲はブロックの半径で計算します。"},
-{"en": "default uses the default rotation values", "ja": "Default：標準の回転を使います。\nCustom：1秒あたりの回転角度を指定します。\nDisable：回転を完全に止めます。"},
-{"en": "teleports to an object using target groupid", "ja": "Target GroupID のオブジェクトへテレポートします。\nSmooth Ease：カメラをゆっくり動かします。\nStatic Force：出口でかける力を指定します。\nRedirect Force：入った時の力をもとに出ます。\nSave Offset：入った時のずれを出口でも保ちます。\nRedirect Dash：プラットフォーマーモードで、ダッシュの向きを出口の角度に合わせて回します。"},
-{"en": "lets you set a target position for player spawn", "ja": "プレイヤーが出現する位置を指定します。\nグループに複数のオブジェクトがある場合は、ランダムに1つ選ばれます。"},
-{"en": "checkpoints used when the game type is platformer", "ja": "プラットフォーマー用のチェックポイントです。\nSpawnID：チェックポイント到達時にグループを起動します。\nTargetPos：以後に死んだ時の復活位置。このグループのオブジェクトは1個にしてください。\nRespawnID：ここから復活した時にグループを起動します。"},
-{"en": "sets a specific object given by group id to be the end", "ja": "クラシックモードで、Group ID のオブジェクトをレベルの終点にします。実質的に、指定位置にエンドウォールを出します。\nReversed：終盤が逆走の場合に使います。\nLock Y：Y座標をグループではなく地面に固定します。"},
-{"en": "sets a specific object given by targetpos to be the end", "ja": "TargetPos のオブジェクトをレベルの終点にします。プレイヤーはすぐにゴールへ吸い込まれます。\nSpawnID：終了時にグループを起動します。\nInstant：徐々に引き寄せず、瞬時に移動します。\nNo Effects：終了時の演出を無くします。\nNo SFX：終了時の効果音を無くします。"},
-{"en": "makes the camera static around a target object", "ja": "カメラを対象オブジェクトに固定します。\nFollow：オブジェクトの動きに合わせてカメラも動きます。\nSmooth Velocity：現在のカメラ速度に合わせて滑らかに移行します（Easingなし推奨）。\nDuration：対象へ移るまでの時間。\n解除するには Exit Static を設定した別のトリガーを使います。"},
-{"en": "zooms the camera a given amount", "ja": "カメラを指定した量だけズームします。\nTime：ズームにかける時間。\nEasing：緩急を変えます。"},
-{"en": "lets you change the camera by a given value", "ja": "カメラをX・Y方向に指定した量だけずらします。Offset X と Offset Y でそれぞれの量を指定します。"},
-{"en": "rotates the camera to the target value", "ja": "カメラを指定した角度に回転させます。\nMove Time：回転にかける時間。\nEasing：緩急を変えます。\nAdd：現在の角度に加算します。\nSnap360：最も近い360度単位に丸めます。"},
-{"en": "makes one of the camera's edges a specified target", "ja": "カメラの端の1つを対象オブジェクトの位置にします。\n解除するには Unlock（Target ID 0）を設定した別のトリガーを使います。"},
-{"en": "toggles free mode", "ja": "Free Mode を切り替えます。一部のゲームモードの上下の境界が無くなります。\nEdit Camera Settings：Free Mode 中のカメラの動きを編集します。\nPadding：カメラが追従し始める、画面の上下端とプレイヤーの距離。\nDisable GridSnap：カメラ中心をグリッドに合わせる標準動作を無効にします。"},
-{"en": "change the offset between the player and the camera center", "ja": "プレイヤーとカメラ中心のずれを変更します。0ならプレイヤーは画面の中央になります。"},
-{"en": "preview the camera bounds", "ja": "指定した Zoom と Offset でのカメラの範囲を、画面比率ごとにプレビューします。内側の線は必ず見える4:3の範囲、外側の線はあなたの画面比率の範囲です。"},
-{"en": "lets you change the speed of the middle ground", "ja": "ゲームプレイ中のミドルグラウンドの動く速さを変更します。標準値 X: 0.3、Y: 0.5"},
-{"en": "lets you change the y position of the middle ground", "ja": "ミドルグラウンドのY座標を変更します。"},
-{"en": "lets you change the speed of the background", "ja": "ゲームプレイ中の背景の動く速さを変更します。標準値 X: 0.1、Y: 0.1"},
-{"en": "creates a gradient with set colors", "ja": "指定した範囲に色のグラデーションを作ります。\nU・D・L・R には範囲の上下左右のグループを設定します。\nVertex Mode：代わりに四隅を指定します。\nBlending：合成方法を変えます。\nID：固有の番号を付けると、別のこのトリガーで消せます。"},
-{"en": "spawns particles given by particle group", "ja": "Particle Group のパーティクルを、Position Group の位置に出現させます。\n複数のパーティクルオブジェクトをまとめて出せます。\nOffset X / Y：出現位置をずらします。\nOffVarX / Y：ランダムに出現する範囲。\nMatch Rot：複数のパーティクルの回転を揃えます。"},
-{"en": "group id specify the objects to use for the ui", "ja": "Group ID で画面UIにするオブジェクトを指定します。開始時から固定され、後から変更できません。\nUI Target：カメラ中心の基準にする1個のオブジェクト（Camera Guide の使用がおすすめ）。\nXRef / YRef：位置合わせの基準点。\nRelative：画面比率に合わせてUIの位置を調整します。"},
-{"en": "lets you start a specified sound effect", "ja": "指定した効果音を再生します（右上のブラウザーで選択）。\nUnique ID はレベル内の特定の効果音、SFXGroup は複数の効果音を指すのに使います。\nStart, End, FadeIn, FadeOut はミリ秒です。\nIgnore Volume Test：音量設定が0でも効果音を省略しません。\n4ページ目で距離による音量変化を設定できます。"},
-{"en": "lets you edit the properties of a sound effect", "ja": "効果音の設定を変更します。Group ID、SFXGroup、Unique ID で対象を指定します。\n2ページ目で距離による音量変化を設定できます。\nGroup ID 1：音量の計算の中心。矢印ボタンで効く方向を指定します。\n標準ではプレイヤーとこのグループの距離で音量が変わります。あるオブジェクトに Group ID 2 を使うと、そのオブジェクトが音量を操作します。"},
-{"en": "lets you edit the properties of a song", "ja": "指定した Channel の曲の設定を変更します。\n2ページ目で距離による音量変化を設定できます。\nGroup ID 1：音量の計算の中心。矢印ボタンで効く方向を指定します。\n標準ではプレイヤーとこのグループの距離で音量が変わります。あるオブジェクトに Group ID 2 を使うと、そのオブジェクトが音量を操作します。"},
-{"en": "lets you start a specified song", "ja": "指定した曲を再生します。\n各 Channel で同時に再生できる曲は1つです。\nStart, End, FadeIn, FadeOut はミリ秒です。\nPrep：読み込みの遅れを防ぎ、指定した時間に正確に合わせます。再生したい時より前に Prep を使い、再生する時に Load Prep を使います。Prep はチャンネルごとに同時に1つだけです。"},
-{"en": "lets you change the reverb settings", "ja": "リバーブ（残響）の設定を変更します。\nサウンドエンジンのリバーブは全体で1つだけなので、異なる残響設定の音を同時に鳴らすことはできません。"},
-{"en": "creates a custom move enter effect", "ja": "移動の登場エフェクトを作ります。\nLength：画面端からどこまで効くか。\nEnter Channel：特定のオブジェクトを対象にします。\nEffect ID：後でこのエフェクトを指定するための番号。\nMoveDist：移動する距離。\nMoveAngle：移動する角度。\nXY Mode：XとYの値を別々に設定します。"},
-{"en": "creates a custom rotate enter effect", "ja": "回転の登場エフェクトを作ります。\nLength：画面端からどこまで効くか。\nEnter Channel：特定のオブジェクトを対象にします。\nEffect ID：後でこのエフェクトを指定するための番号。\nRotation：回転する角度。正は時計回り、負は反時計回りです。"},
-{"en": "creates a custom scale enter effect", "ja": "拡大・縮小の登場エフェクトを作ります。\nLength：画面端からどこまで効くか。\nEnter Channel：特定のオブジェクトを対象にします。\nEffect ID：後でこのエフェクトを指定するための番号。\nScaleX / ScaleY：各軸の拡大率。"},
-{"en": "creates a custom fade enter effect", "ja": "フェードの登場エフェクトを作ります。\nLength：画面端からどこまで効くか。\nEnter Channel：特定のオブジェクトを対象にします。\nEffect ID：後でこのエフェクトを指定するための番号。\nOpacity：画面の端の近くでどれだけ薄くなるか。"},
-{"en": "creates a custom tint enter effect", "ja": "色合いの登場エフェクトを作ります。\nLength：画面端からどこまで効くか。\nEnter Channel：特定のオブジェクトを対象にします。\nEffect ID：後でこのエフェクトを指定するための番号。\nColor Channel：染める色の参照元。\n%：染める強さ。\nMain / Secondary Only：ベース色かディテール色だけを染めます。\nHSV：元のカラーチャンネルの色を調整します。"},
-{"en": "stops an enter effect using", "ja": "Enter Channel か Effect ID を指定して、登場エフェクトを停止します。"},
-{"en": "target enter channel lets you target only objects", "ja": "Target Enter Channel：指定した Enter Channel のオブジェクトだけを対象にします。\nEnter Only / Exit Only：登場時だけ、または退場時だけ効果をかけます。"},
-{"en": "enter channel is used to set", "ja": "Enter Channel：特定の登場エフェクトを設定します。\nMaterial：特定のイベントと連動させます。\nControlID：リマップ時に特定のオブジェクトを指定できます。"},
-{"en": "moves objects using target group id within an area", "ja": "Center Group ID の周りの範囲内で、Target Group ID のオブジェクトを移動します。範囲は矢印ボタンと Length（大きさ）で指定します。\n中心との距離に応じて移動量を変えられます。\nDEAP：Area の親を編集しません。\n他の設定は別のページにあります。"},
-{"en": "rotates objects using target group id within an area", "ja": "Center Group ID の周りの範囲内で、Target Group ID のオブジェクトを回転します。範囲は矢印ボタンと Length（大きさ）で指定します。\n中心との距離に応じて回転量を変えられます。\n他の設定は別のページにあります。"},
-{"en": "scales objects using target group id within an area", "ja": "Center Group ID の周りの範囲内で、Target Group ID のオブジェクトを拡大・縮小します。範囲は矢印ボタンと Length（大きさ）で指定します。\n中心との距離に応じて大きさの変化量を変えられます。\n他の設定は別のページにあります。"},
-{"en": "alters objects using target group id within an area", "ja": "Center Group ID の周りの範囲内で、Target Group ID のオブジェクトを変化させます。範囲は矢印ボタンと Length（大きさ）で指定します。\n中心との距離に応じて変化量を変えられます。\n他の設定は別のページにあります。"},
-{"en": "tints objects using target group id within an area", "ja": "Center Group ID の周りの範囲内で、Target Group ID のオブジェクトの色を変えます。範囲は矢印ボタンと Length（大きさ）で指定します。\n中心との距離に応じて色の変化量を変えられます。\n他の設定は別のページにあります。"},
-{"en": "fades objects using target group id within an area", "ja": "Center Group ID の周りの範囲内で、Target Group ID のオブジェクトをフェードします。範囲は矢印ボタンと Length（大きさ）で指定します。\n中心との距離に応じて薄さを変えられます。\n他の設定は別のページにあります。"},
-{"en": "edits the properties of an area trigger", "ja": "Area トリガーの設定を変更します。\nGroup ID か Effect ID で対象を指定します。"},
-{"en": "stops an area trigger using", "ja": "Effect ID を指定して Area トリガーを停止します。"},
-{"en": "speed defines how fast the shockwave", "ja": "Speed：衝撃波の速さ。\nStrength：波の中でオブジェクトが歪む強さ。\nThickness：波1つの大きさ。\nMaxSize：波の最大サイズ。\nTimeOff：効果が始まるまでの時間差（秒）。\nTarget：効果の中心にするオブジェクト。\nRelative：画面の移動に追従します。\nInvert：中心へ向かう波にします。"},
-{"en": "speed defines how fast the shockline", "ja": "Speed：衝撃線の速さ。\nStrength：波の中でオブジェクトが歪む強さ。\nThickness：波1つの大きさ。\nMaxSize：波の最大サイズ。\nWaveW：線の幅。\nTimeOff：効果が始まるまでの時間差（秒）。\nTarget：効果の中心にするオブジェクト。\nFlip / Rotate：効果の向きを変えます。"},
-{"en": "speed defines how fast the glitch", "ja": "Speed：グリッチの速さ。\nSliceHeight：オブジェクトを切る高さ。\nMaxSliceXOff：切れ端がずれる量。\nMaxColXOff / MaxColYOff：色ずれの各軸の最大値。\nRelative：画面の移動に追従します。"},
-{"en": "edits how other shader effects work", "ja": "他のシェーダー効果のかかり方を変更します。特定のレイヤーに限定したり、完全に無効にできます。\nDisable All：他のシェーダー効果をすべて無効にします。"},
-{"en": "applies chromatic aberration in waves", "ja": "グリッチの線とともに、波状の色収差（色ずれ）をかけます。\nSpeed：波の速さ。\nStrength：波の大きさ。\nLineThickness：線の太さ。\nLineStrength：線の不透明度。\nRGBOff：色のずれ幅。\nFadeTime：最終状態になるまでの時間。\nRelativePos：位置に応じて形が変わります。"},
-{"en": "applies chromatic aberration", "ja": "色収差（色ずれ）をかけます。\nUse X / Y：効果をかける軸。\nTargetX / TargetY：効果の強さ。\nFadeTime：最終状態になるまでの時間。"},
-{"en": "applies radial blur", "ja": "放射状のぼかしをかけます。\nSize：中心の周りのぼかし量。\nFadeTime：最終状態になるまでの時間。\nIntensity：ぼかしの不透明度。\nRefChannel：カラーチャンネルを参照します。\nFade：端でぼかしが薄れる量。\nScreen OffX / OffY：効果の中心をずらします。\nTarget：中心にするオブジェクト。"},
-{"en": "creates a lens circle", "ja": "レンズ状の円を作ります。\nSize：円の大きさ。\nStrength：円の不透明度。\nFade：端で薄れる量。\nScreen OffX / OffY：効果の中心をずらします。\nCenterID：中心にするオブジェクト。\nFadeTime：最終状態になるまでの時間。\nTint Channel：円の色に使うカラーチャンネル。"},
-{"en": "pixelates the screen", "ja": "画面をモザイク（ドット）化します。\nTargetX / TargetY：効果の強さ。\nFadeTime：最終状態になるまでの時間。\nSnap Grid：ドットをゲームのカメラに合わせます。"},
-{"en": "applies a grayscale filter", "ja": "画面を白黒にします。\nTarget：フィルターの強さ。\nFadeTime：最終状態になるまでの時間。\nTint Channel：染める色のカラーチャンネル。\nUseLum：別の白黒変換方式を使います。"},
-{"en": "pinches the screen", "ja": "画面を内側へつまむように歪めます。\nTargetX / TargetY：各軸の強さ。\nRadius：効果の範囲。\nScreen OffX / OffY：効果の中心をずらします。\nFadeTime：最終状態になるまでの時間。\nModifier：すべての値に掛ける倍率。"},
-{"en": "bulges the screen", "ja": "画面を膨らませます。\nBulge：効果の強さ。\nRadius：効果の範囲。\nScreen OffX / OffY：効果の中心をずらします。\nFadeTime：最終状態になるまでの時間。\nTarget：中心にするオブジェクト。"},
-{"en": "applies motion blur", "ja": "モーションブラー（残像ぼかし）をかけます。\nTargetX / TargetY：各軸のぼかし量。\nFadeTime：最終状態になるまでの時間。\nFade：端でぼかしが薄れる量。\nDualDir：両方向にぼかします。\nTarget：基準にするオブジェクト。\nP1・P2でプレイヤー、Cで画面中央を基準にもできます。"},
-{"en": "edits colors on the screen", "ja": "画面の色を調整します。\nCR / CG / CB：赤・緑・青をそれぞれどれだけ乗せるか。\nBR / BG / BB：赤・緑・青の明るさ。"},
-{"en": "changes the hue of the screen", "ja": "画面の色相を変えます。\nDegrees：色をずらす量。\nFadeTime：最終状態になるまでの時間。"},
-{"en": "inverts colors on the screen", "ja": "画面の色を反転します。\nTarget：フィルターの強さ。\nFadeTime：最終状態になるまでの時間。\nR, G, B：フィルターの色を指定します。\nEditRGB：上の値を編集できるようにします。\nTweenRGB：変化を滑らかにします。\nClampRGB：値を1までに制限します。\nコツ：ClampRGB を使い、R・G・Bのどれかを1より大きくすると、中間の灰色になる現象を避けられます。"},
-{"en": "applies a sepia filter", "ja": "画面をセピア調にします。\nTarget：フィルターの強さ。\nFadeTime：最終状態になるまでの時間。"},
-{"en": "splits the screen in several sections", "ja": "画面を複数に分割します。\nUse X / Y：分割する方向。\nTargetX / TargetY：分割数の追加量。\nFadeTime：最終状態になるまでの時間。"},
-{"en": "shakes the screen for a set duration", "ja": "指定した時間だけ画面を揺らします。\nStrength：揺れの強さ。\nInterval：揺れる間隔。0なら毎フレーム揺れます。\n使いすぎるとプレイしにくくなるので注意。"},
-{"en": "edit attributes of the selected triggers", "ja": "選択したトリガーの設定を変更します。\nTouch Triggered：プレイヤーが触れると作動します。\nSpawn Triggered：Spawnトリガーから作動します。"},
-{"en": "allow multi makes it so", "ja": "Allow Multi（Multi Trigger）：何度でも作動できるようになります。"},
-{"en": "add assigns up to 10 groups", "ja": "Add：選択中のオブジェクトにグループを最大10個割り当てます。\nP：1個のオブジェクトをグループ親にします。\nEditor L1 / L2：エディターレイヤーに置きます。\nZ layer：描画レイヤー。T は手前、B はプレイヤーの後ろです。\nZ order：Z layer 内の描画順。\nCH：チャンネル。\nORD：順番。\nExtra：詳細設定。\nPreview：タッチで切り替わるトリガーをエディターで確認します。\nPlayback：このオブジェクトから再生します。"},
-{"en": "notouch disables player collision", "ja": "NoTouch：固いオブジェクトの当たり判定を無くします。\nNo Effects：ポータルの演出を無くします。\nPassable：固いブロックを下からすり抜けてジャンプできます。\nHide：不透明度を0にします。\nDont BoostY / BoostX：動くオブジェクトに弾かれるのを軸ごとに無効にします。\nIceBlock, GripSlope, NonStickX, NonStickY, ExtraSticky, ScaleStick はプラットフォーマー向けです。"},
-{"en": "ensures visibility of every object", "ja": "Group ID の全オブジェクトの表示を保証します。グループ内の1つが画面内にあれば、画面外のものも含めてすべて表示します。\nレベル読み込み時に処理され、後から無効にできません。"},
-{"en": "select a special color channel as the target", "ja": "対象の Color ID として特殊カラーチャンネルを選びます。"},
-{"en": "select color channel to apply", "ja": "選択中のオブジェクトに使うカラーチャンネルを選びます。右下で選んだチャンネルの設定を編集できます。\nNext Free：未使用の次の番号を使います（最大999）。\nHSV：チャンネル全体ではなく、選択中のオブジェクトの色相・彩度・明度を変えます。\nCopy / Paste：他のオブジェクトへ素早く適用します。"},
-{"en": "shows a vertical line for triggers", "ja": "トリガーが作動する位置を縦線で表示します。"},
-{"en": "shows a horizontal line for triggers", "ja": "トリガーの効果が続く長さを横線で表示します。"},
-{"en": "draws the hitbox for touch triggered", "ja": "タッチで作動するオブジェクトの当たり判定を表示します。"},
-{"en": "makes it so that pasting state no longer", "ja": "状態の貼り付けで対象のグループ情報が更新されなくなります。グループの状態はグループ編集画面で直接貼り付けられます。"},
-{"en": "allows multiple rotation actions to run", "ja": "同じ対象グループに複数の回転を同時に実行できます（2.2より前はできませんでした）。"},
-{"en": "replaces the player hitbox with a circle", "ja": "円形の当たり判定との接触では、プレイヤーの当たり判定を四角ではなく円にします。接触が検出されない問題の一部が直ります。"},
-{"en": "makes sure that spawn groups are triggered", "ja": "Spawnのグループが左から右の正しい順番で作動するようにします。"},
-{"en": "fade in: song starts with a fade in", "ja": "Fade in：曲がフェードインで始まります。\nFade out：レベルの終わりで曲がフェードアウトします。\nOffset：曲の開始位置を変えます。"},
-{"en": "creates lines in the editor to help synchronize", "ja": "音楽に合わせやすくする線をエディターに表示します。\nBPM：1分あたりの拍数。位置は速度をもとに決まります。\nBPB：1小節の拍数。拍に線が追加されます。"},
-{"en": "only remove certain objects", "ja": "特定の種類のオブジェクトだけを削除します。\nStatic：ブロック、トゲなど\nDetails：装飾、ポータル、トリガーなど\nCustom：選択中のオブジェクト\nNone：無効"},
-{"en": "seems pretty obvious what this does", "ja": "何をするかは見れば分かりますよね。\nなぜここを開いたんですか？"}
+ {
+  "en": "moves a group of objects to another position",
+  "ja": "グループのオブジェクトを別の位置へ移動します。\nEasing：移動の緩急を変えます。\nTarget Mode：別のグループの位置へ移動します。\nDirection Mode：別のグループの方向へ移動します。上の2つでは Dynamic Mode を使うと位置がリアルタイムで更新されます。\nSmall Step：ステップを実際の数値にします（1マス=10ではなく30）。"
+ },
+ {
+  "en": "rotates a group of objects a given amount",
+  "ja": "グループのオブジェクトを指定した角度だけ回転させます。\nTarget Group ID：回転させるグループ。\nCenter Group ID：回転の中心。\nAim Mode：指定したオブジェクトの方を向くように回転します。\nFollow Mode：指定したオブジェクトの回転に追従します。上の2つでは Dynamic Mode を使うと位置がリアルタイムで更新されます。\nMove Time を -1 にすると無限に動作します。"
+ },
+ {
+  "en": "scales a specific target group id",
+  "ja": "指定した Target Group ID を拡大・縮小します。\nCenter Group ID：中心にするオブジェクト。未指定なら各オブジェクトがそれぞれの中心を使います。\nDuration：拡大・縮小にかける時間。\nDiv by Value X/Y：現在の大きさを値で割ります。\nOnly Move：拡大したかのように位置だけを動かします。\nRelative Rotation：X軸とY軸も回転させます。\nRelative Scale：基準オブジェクトをもとに拡大します。"
+ },
+ {
+  "en": "changes the opacity of a group",
+  "ja": "グループの不透明度を変更します。グループ内に不透明度を持つカラーチャンネルのオブジェクトがある場合、値は掛け合わされます。"
+ },
+ {
+  "en": "toggles off a group of objects",
+  "ja": "グループのオブジェクトをオフにします。\nActivate Group を使うと、代わりにオンにします。\nオフのオブジェクトは見えず、触れることもできません。\nオフのトリガーは作動しません。"
+ },
+ {
+  "en": "activates other triggers simultaneously",
+  "ja": "X座標に関係なく、他のトリガーを同時に作動させます。対象のトリガーには Group ID を設定し、Spawn Trigger を有効にする必要があります。\nPreview Disable：エディターでテストプレイしていない時は作動しません。\nSpawn Ordered：左から右の順に起動します。\nリマップ（2ページ目）を使うと、Spawnの構成を別のグループ向けに流用できます。"
+ },
+ {
+  "en": "stops triggers from being active permanently",
+  "ja": "トリガーの動作を完全に停止します。\nTargetID：停止したいトリガーに付けたグループを指定します。グループ内の一部だけ止めたい場合は Control ID を使います。\nヒント：Group ID と違い、Control ID はリマップできます。\nPause/Resume が使えるのは Pulse, Col, Alpha, Move, Rotate, Scale, Spawn, Follow, FollowPY, ADVFollow です。"
+ },
+ {
+  "en": "applies a temporary color effect",
+  "ja": "グループやチャンネルに一時的な色の効果をかけます。どちらにかけるかは Target Type で設定します。\nグループの場合はメイン色とディテール色を切り替えられます。\nColor Mode：選んだ色に染めます。\nHSV Mode：元の色の色相・彩度・明度を変えます。\nExclusive：作動時に同じIDを使う他のPulseをすべて無効にします（エディターでは確認できません）。"
+ },
+ {
+  "en": "change the attributes of a color channel",
+  "ja": "カラーチャンネルの設定を変更します。各チャンネルは Color ID で区別され、999まであります。\n設定したチャンネルは、好きなオブジェクトに割り当てられます。\nCopy Color：別のチャンネルの色を引き継ぎます。"
+ },
+ {
+  "en": "make a group of objects follow a target object",
+  "ja": "グループのオブジェクトを、対象オブジェクトの動きに追従させます。\nTarget Group ID は追従する側のグループで、Follow Group ID のオブジェクトを追います。Follow側のグループはオブジェクト1個だけにするか、グループ親（group parent）を設定してください。"
+ },
+ {
+  "en": "make a group of objects follow the player's y position",
+  "ja": "グループのオブジェクトを、プレイヤーのY座標に追従させます。\nSpeed：追いつく速さ。1.0なら瞬時に追従します。\nMax Speed：移動の最高速度を制限します。"
+ },
+ {
+  "en": "makes a group of objects follow an object",
+  "ja": "グループのオブジェクトをあるオブジェクトに追従させます。\nP1・P2でプレイヤー、Cで画面中央を追うこともできます。\n他の設定は別のページにあります。Preからプリセットも使えます。\nこれは上級者向けトリガーです。詳しくはエディターガイドを見てください。"
+ },
+ {
+  "en": "lets you change the target of an active advanced follow",
+  "ja": "作動中の Advanced Follow トリガーの追従先を変更します。\nTarget GID：Follow GID を追うオブジェクト。\nP1・P2でプレイヤー、Cで画面中央を追うこともできます。\n詳しくはエディターガイドを見てください。"
+ },
+ {
+  "en": "lets you change the attributes of an active advanced follow",
+  "ja": "作動中の Advanced Follow トリガーの設定を変更します。\nTarget GID：追従しているオブジェクト。\nX and Y Only：変更を片方の軸に限定します。\nMod X and Y：各軸の動きを調整します。\nSpeed：速度を調整します。\nDir：向きを調整します。\n詳しくはエディターガイドを見てください。"
+ },
+ {
+  "en": "sets up a keyframe animation",
+  "ja": "Animation Group ID を使ってキーフレームアニメーションを設定します。\nTarget ID：Keyframeトリガーで指定した対象とは別の対象を指定します。\nアニメーション自体は Keyframe トリガーで作ります。\n拡大と回転の中心は各オブジェクトが自分で決めますが、Parent ID で指定もできます。\n2ページ目でキーフレームの流れに補正をかけられます。"
+ },
+ {
+  "en": "groupid needs to contain a group parent",
+  "ja": "GroupID にはグループ親（group parent）が必要です。\nDuration：次のキーフレームまでの時間。\nx360：次のキーフレームまでに何回転するか。\nCCW/CW：回転方向を固定します。\nSpawnGID：このキーフレームでグループを起動します。\nProx：キーフレームに近づいた時にグループを起動します。\nCurve：次のキーフレームまで3次補間で曲線にします。\nClose Loop：最後の後に最初へ戻ります。\nPreview Art：アイコンの代わりに Group ID をプレビューします。\nRef Only：中間フレームとしてのみ使います。\nEven：間隔の時間=Duration÷キーフレーム数。\nDist：間隔の時間=距離÷キーフレーム数。"
+ },
+ {
+  "en": "animates certain objects",
+  "ja": "特定のオブジェクトをアニメーションさせます。Animate On Trigger のオブジェクトを作動させるのにも使えます。\nAnimation ID で再生するアニメーションを指定します（番号の一覧は閉じて原文を確認してください）。"
+ },
+ {
+  "en": "disable anim shine removes the white flash",
+  "ja": "Disable Anim Shine：一部のアニメーションオブジェクトで開始時に出る白いフラッシュを消します。\nUse Speed：アニメーション速度を指定します。\nAnimate On Trigger：Animateトリガーで開始するようにします。\nOnly If Active：オブジェクトがアクティブな時だけ動作します。\nSingle Frame：アニメーションの特定の1コマを選びます。\nOffset Anim：Single Frame の値だけアニメーションをずらします。"
+ },
+ {
+  "en": "triggers one of several groups randomly",
+  "ja": "複数のグループからランダムに1つを起動します。Chance はそのグループの選ばれやすさです。各グループの確率（%）は、Chance を全Chanceの合計で割って計算します。"
+ },
+ {
+  "en": "triggers one of two groups randomly",
+  "ja": "2つのグループのどちらかをランダムに起動します。\nChance：1つ目のグループが起動する確率。\n例：80%にすると、Group ID 1 が80%、Group ID 2 が20%の確率で起動します。"
+ },
+ {
+  "en": "activates a sequence of triggers",
+  "ja": "トリガーを順番に作動させます。呼ばれるたびに1段階ずつ進みます。\nGroupID は Count で指定した回数だけ呼ばれます。\nMinInt：各段階の最小間隔。\nMode Stop：最後で止まります。\nMode Loop：最後まで行くと最初に戻ります。\nMode Last：最後以降は最後のグループを呼びます。\nReset Full / Reset Step：一定時間作動がないと順番を戻します。"
+ },
+ {
+  "en": "activates a group when the player collides with the hitbox",
+  "ja": "プレイヤーが当たり判定に触れるとグループを起動します。\nState On：入った時に起動。\nState Off：出た時に起動。"
+ },
+ {
+  "en": "disables group id if the player clicks within the hitbox",
+  "ja": "当たり判定内でプレイヤーがクリックすると Group ID を無効にします。\nActivate Group を使うと、代わりに有効化して起動します。\nClaim Touch：そのクリックでのジャンプ、リング、クリックの先行入力を無効にします。\nSpawn Only：オン・オフを切り替えず、起動だけします。"
+ },
+ {
+  "en": "toggles a group of objects when the player clicks",
+  "ja": "プレイヤーがクリックするとグループのオン・オフを切り替えます。\nSpawnトリガーとしても働きます。\n標準ではクリックのたびにオンとオフが交互に切り替わります。Toggle On / Off でどちらか一方に限定できます。\nHold Mode：クリックではなく、押している間と離した時で切り替えます。\nDual Mode：プレイヤー2のクリックを無視します。"
+ },
+ {
+  "en": "disables target id when collision blocks using",
+  "ja": "BlockA ID と BlockB ID の Collision Block が衝突すると Target ID を無効にします。条件は常に確認されます。どちらか一方は Dynamic Block を有効にしてください。\nActivate Group：代わりに有効化して起動します。\nP1・P2：そのプレイヤーが BlockB ID に触れると作動します。\nPP：両プレイヤー同士が衝突すると作動します。\nTrigger On Exit：衝突の開始時ではなく、離れた時に作動します。"
+ },
+ {
+  "en": "activates a group when collision blocks using",
+  "ja": "BlockA ID と BlockB ID の Collision Block が衝突しているかどうかでグループを起動します。確認は作動した瞬間の1回だけです。どちらか一方は Dynamic Block を有効にしてください。\nTrue ID：衝突していれば起動。\nFalse ID：衝突していなければ起動。\nP1・P2：そのプレイヤーが BlockB ID に触れているかで判定します。\nPP：両プレイヤー同士の衝突で判定します。"
+ },
+ {
+  "en": "used for collision and instant collision",
+  "ja": "Collision と Instant Collision トリガーで使います。\n他のブロックと衝突させたい場合は Dynamic Block を有効にします。Dynamic Block は近くの Collision Block との衝突を確認します。"
+ },
+ {
+  "en": "disable objects using target id when an item id",
+  "ja": "Item ID が Target Count に達すると、Target ID のオブジェクトを無効にします。条件は常に確認されます。\nActivate Group：代わりに有効化して起動します。\nMulti Activate：何度でも作動できるようにします。"
+ },
+ {
+  "en": "disables objects using target id when an item id",
+  "ja": "Item ID と Target Count を比べて、Target ID のオブジェクトを無効にします。確認はトリガー作動時の1回だけです。\nEquals / Larger / Smaller：使う条件を指定します。\nActivate Group：代わりに有効化して起動します。"
+ },
+ {
+  "en": "changes the value of an item id",
+  "ja": "Item ID の現在の値に Count を足して変更します。\nMultiply / Divide：足し算の代わりに掛け算・割り算をします。\nOverride：現在の値を使わず、指定した値に置き換えます。"
+ },
+ {
+  "en": "sets the object to be a pickup collectable",
+  "ja": "オブジェクトを ItemID 用の収集アイテムにします。\nPoints：取った時に ItemID の数が増える量。\nToggle Trigger：取った時に指定グループを切り替え・起動します。\nParticle：取った時に出すカスタムパーティクルを指定します。\nNo Anim：取得アニメーションを無くします。"
+ },
+ {
+  "en": "displays a set counter value",
+  "ja": "設定に応じてカウンターの値を表示します。標準では Item ID を表示します。\nTime Counter：タイマーとして表示します。\nMainTime：正確なゲーム内時間を表示します。\nPoints：連動した収集アイテムの値を表示します。\nAttempts：現在の試行回数を表示します。\nLeft / Right Align：表示の揃え方を変えます。"
+ },
+ {
+  "en": "lets you set itemid to be persistent",
+  "ja": "ItemID を永続（Persistent）にします。死んでもリセットされず、レベルを抜けた時だけリセットされます。\nTargetAll：すべての永続 Item ID が対象です。\nReset：対象アイテムを0に戻します。"
+ },
+ {
+  "en": "activates trueid or falseid based on comparison",
+  "ja": "ItemID1 と ItemID2 を比較して TrueID か FalseID を起動します。\n種類は Item, Timer, Points, Time, Att から指定します。\nMod1 と Mod2 は2つの Item ID にかける値です。\n1つ目の演算ボタンは ItemID1 と Mod1 の計算、2つ目は ItemID2 側の計算を決めます。\n3つ目は2つの値の比較方法です。\n4・5番目のボタンで値を正や負に固定できます。\nTol：判定に許す誤差。\nNA を押すと丸め方を切り替えます。"
+ },
+ {
+  "en": "edits target itemid using operations",
+  "ja": "ItemID1 と ItemID2 の計算で Target ItemID を書き換えます。\n種類は Item, Timer, Points, Time, Att から指定します。\n1つ目の演算ボタンは対象への適用方法。\n2つ目は2つの元IDどうしの計算。\n3つ目は Mod を式にどう使うかを決めます。\n4・5番目のボタンで値を正や負に固定できます。\nNA を押すと丸め方を切り替えます。"
+ },
+ {
+  "en": "activates objects using targetid when a specific targettime",
+  "ja": "ItemID で指定したタイマーが TargetTime に達すると、TargetID のオブジェクトを起動します。"
+ },
+ {
+  "en": "these function as an in-game timer",
+  "ja": "ItemID を使うゲーム内タイマーです。\nTargetID：StopTime に達すると起動します。\nTimeMod：タイマーに掛ける倍率（負の値も可）。\nStartPaused：別の Time トリガーで動かすまで開始時間のまま停止します。"
+ },
+ {
+  "en": "lets you warp all time a given amount",
+  "ja": "時間の進み方全体を指定した量だけ変えます。\n（原文の冗談：ザ・ワールドをやるには、まだ設定を増やす必要があります…）"
+ },
+ {
+  "en": "resets certain objects",
+  "ja": "Group ID で指定した収集アイテムやチェックポイントなどをリセットします。リセットされたものは再び出現し、また取れるようになります。"
+ },
+ {
+  "en": "target id will be spawn triggered when collected",
+  "ja": "取得した時に Target ID が起動されます。"
+ },
+ {
+  "en": "works like a toggle + spawn trigger",
+  "ja": "プレイヤーが死んだ時に作動する Toggle + Spawn トリガーのようなものです。\nStopトリガーで無効にできます。"
+ },
+ {
+  "en": "activates group id upon a specified player action",
+  "ja": "指定したプレイヤーの動作で Group ID を起動します。右上のメニューから1つ以上選びます。\nExtra ID：対応するオブジェクトに触れた場合だけ作動します（例：Material ID が一致）。\nExtra ID2：0=両方、1=P1、2=P2"
+ },
+ {
+  "en": "triggered on very small distances",
+  "ja": "小さな階段を下りる時のような、ごく短い距離で発生します。"
+ },
+ {
+  "en": "triggered when the player head collides",
+  "ja": "プレイヤーの頭がブロックにぶつかった時に発生します。"
+ },
+ {
+  "en": "controls player p1 or p2 behavior",
+  "ja": "P1 または P2 の挙動を指定した設定で操作します。\nStop Slide：力を加えた後の滑りを止めます。"
+ },
+ {
+  "en": "lets you change various options",
+  "ja": "いろいろなオプションを変更します。\nStreak Additive：プレイヤーの軌跡とパーティクルの加算合成を切り替えます。\nUnlink Dual Gravity：デュアルの2人が別々に重力を変えられます（標準では同時に切り替わります）。\nDisable P1 / P2 Controls：プレイヤーごとに操作を切り替えます。\nAudio on Death：死んだ後も音楽と効果音を再生し続けます。\nBoost Slide：力を加えた後の滑りを大きくします。"
+ },
+ {
+  "en": "changes the gameplay gravity",
+  "ja": "ゲームプレイの重力を変更します。\nP1はプレイヤー1、P2はプレイヤー2。\nPT：このトリガーに触れたプレイヤーが対象です。"
+ },
+ {
+  "en": "velmod modifies the velocity after switching rotation",
+  "ja": "VelMod：回転を切り替えた後の速度を調整します。\nOverride Velocity：掛け算ではなく速度を直接指定します。\nChange Channel：回転後に移るチャンネルを指定します。あるチャンネルのトリガーは、プレイヤーがそのチャンネルにいる時だけ作動します。Channel Only でゲームプレイの回転を除外できます。\nRotate Gameplay トリガーの向きで、チャンネル内のトリガーの順番が決まります。上向きならY値の小さい順、右向きならX値の小さい順です。\nInstant Offset：逆方向へ切り替える時にカメラを瞬時に更新します。"
+ },
+ {
+  "en": "speed changes the speed of the dash",
+  "ja": "Speed：ダッシュの速さ。\nEnd Boost：ダッシュが終わる時にかかる力。\nMax Duration：この時間が過ぎると自動でダッシュを終了します。\nAllow Collide：衝突してもダッシュが終わりません。\nStop Slide：終了後の勢いを抑えます。"
+ },
+ {
+  "en": "force is how much force is applied",
+  "ja": "Force：プレイヤーが触れた時にかかる力の大きさ。\nForce ID が同じブロックの力は重複しません。\nRelative：プレイヤーと中心の角度で力の向きが決まります。\nUseRange：プレイヤーの位置に応じて力の範囲を設定します。範囲はブロックの半径で計算します。"
+ },
+ {
+  "en": "default uses the default rotation values",
+  "ja": "Default：標準の回転を使います。\nCustom：1秒あたりの回転角度を指定します。\nDisable：回転を完全に止めます。"
+ },
+ {
+  "en": "teleports to an object using target groupid",
+  "ja": "Target GroupID のオブジェクトへテレポートします。\nSmooth Ease：カメラをゆっくり動かします。\nStatic Force：出口でかける力を指定します。\nRedirect Force：入った時の力をもとに出ます。\nSave Offset：入った時のずれを出口でも保ちます。\nRedirect Dash：プラットフォーマーモードで、ダッシュの向きを出口の角度に合わせて回します。"
+ },
+ {
+  "en": "lets you set a target position for player spawn",
+  "ja": "プレイヤーが出現する位置を指定します。\nグループに複数のオブジェクトがある場合は、ランダムに1つ選ばれます。"
+ },
+ {
+  "en": "checkpoints used when the game type is platformer",
+  "ja": "プラットフォーマー用のチェックポイントです。\nSpawnID：チェックポイント到達時にグループを起動します。\nTargetPos：以後に死んだ時の復活位置。このグループのオブジェクトは1個にしてください。\nRespawnID：ここから復活した時にグループを起動します。"
+ },
+ {
+  "en": "sets a specific object given by group id to be the end",
+  "ja": "クラシックモードで、Group ID のオブジェクトをレベルの終点にします。実質的に、指定位置にエンドウォールを出します。\nReversed：終盤が逆走の場合に使います。\nLock Y：Y座標をグループではなく地面に固定します。"
+ },
+ {
+  "en": "sets a specific object given by targetpos to be the end",
+  "ja": "TargetPos のオブジェクトをレベルの終点にします。プレイヤーはすぐにゴールへ吸い込まれます。\nSpawnID：終了時にグループを起動します。\nInstant：徐々に引き寄せず、瞬時に移動します。\nNo Effects：終了時の演出を無くします。\nNo SFX：終了時の効果音を無くします。"
+ },
+ {
+  "en": "makes the camera static around a target object",
+  "ja": "カメラを対象オブジェクトに固定します。\nFollow：オブジェクトの動きに合わせてカメラも動きます。\nSmooth Velocity：現在のカメラ速度に合わせて滑らかに移行します（Easingなし推奨）。\nDuration：対象へ移るまでの時間。\n解除するには Exit Static を設定した別のトリガーを使います。"
+ },
+ {
+  "en": "zooms the camera a given amount",
+  "ja": "カメラを指定した量だけズームします。\nTime：ズームにかける時間。\nEasing：緩急を変えます。"
+ },
+ {
+  "en": "lets you change the camera by a given value",
+  "ja": "カメラをX・Y方向に指定した量だけずらします。Offset X と Offset Y でそれぞれの量を指定します。"
+ },
+ {
+  "en": "rotates the camera to the target value",
+  "ja": "カメラを指定した角度に回転させます。\nMove Time：回転にかける時間。\nEasing：緩急を変えます。\nAdd：現在の角度に加算します。\nSnap360：最も近い360度単位に丸めます。"
+ },
+ {
+  "en": "makes one of the camera's edges a specified target",
+  "ja": "カメラの端の1つを対象オブジェクトの位置にします。\n解除するには Unlock（Target ID 0）を設定した別のトリガーを使います。"
+ },
+ {
+  "en": "toggles free mode",
+  "ja": "Free Mode を切り替えます。一部のゲームモードの上下の境界が無くなります。\nEdit Camera Settings：Free Mode 中のカメラの動きを編集します。\nPadding：カメラが追従し始める、画面の上下端とプレイヤーの距離。\nDisable GridSnap：カメラ中心をグリッドに合わせる標準動作を無効にします。"
+ },
+ {
+  "en": "change the offset between the player and the camera center",
+  "ja": "プレイヤーとカメラ中心のずれを変更します。0ならプレイヤーは画面の中央になります。"
+ },
+ {
+  "en": "preview the camera bounds",
+  "ja": "指定した Zoom と Offset でのカメラの範囲を、画面比率ごとにプレビューします。内側の線は必ず見える4:3の範囲、外側の線はあなたの画面比率の範囲です。"
+ },
+ {
+  "en": "lets you change the speed of the middle ground",
+  "ja": "ゲームプレイ中のミドルグラウンドの動く速さを変更します。標準値 X: 0.3、Y: 0.5"
+ },
+ {
+  "en": "lets you change the y position of the middle ground",
+  "ja": "ミドルグラウンドのY座標を変更します。"
+ },
+ {
+  "en": "lets you change the speed of the background",
+  "ja": "ゲームプレイ中の背景の動く速さを変更します。標準値 X: 0.1、Y: 0.1"
+ },
+ {
+  "en": "creates a gradient with set colors",
+  "ja": "指定した範囲に色のグラデーションを作ります。\nU・D・L・R には範囲の上下左右のグループを設定します。\nVertex Mode：代わりに四隅を指定します。\nBlending：合成方法を変えます。\nID：固有の番号を付けると、別のこのトリガーで消せます。"
+ },
+ {
+  "en": "spawns particles given by particle group",
+  "ja": "Particle Group のパーティクルを、Position Group の位置に出現させます。\n複数のパーティクルオブジェクトをまとめて出せます。\nOffset X / Y：出現位置をずらします。\nOffVarX / Y：ランダムに出現する範囲。\nMatch Rot：複数のパーティクルの回転を揃えます。"
+ },
+ {
+  "en": "group id specify the objects to use for the ui",
+  "ja": "Group ID で画面UIにするオブジェクトを指定します。開始時から固定され、後から変更できません。\nUI Target：カメラ中心の基準にする1個のオブジェクト（Camera Guide の使用がおすすめ）。\nXRef / YRef：位置合わせの基準点。\nRelative：画面比率に合わせてUIの位置を調整します。"
+ },
+ {
+  "en": "lets you start a specified sound effect",
+  "ja": "指定した効果音を再生します（右上のブラウザーで選択）。\nUnique ID はレベル内の特定の効果音、SFXGroup は複数の効果音を指すのに使います。\nStart, End, FadeIn, FadeOut はミリ秒です。\nIgnore Volume Test：音量設定が0でも効果音を省略しません。\n4ページ目で距離による音量変化を設定できます。"
+ },
+ {
+  "en": "lets you edit the properties of a sound effect",
+  "ja": "効果音の設定を変更します。Group ID、SFXGroup、Unique ID で対象を指定します。\n2ページ目で距離による音量変化を設定できます。\nGroup ID 1：音量の計算の中心。矢印ボタンで効く方向を指定します。\n標準ではプレイヤーとこのグループの距離で音量が変わります。あるオブジェクトに Group ID 2 を使うと、そのオブジェクトが音量を操作します。"
+ },
+ {
+  "en": "lets you edit the properties of a song",
+  "ja": "指定した Channel の曲の設定を変更します。\n2ページ目で距離による音量変化を設定できます。\nGroup ID 1：音量の計算の中心。矢印ボタンで効く方向を指定します。\n標準ではプレイヤーとこのグループの距離で音量が変わります。あるオブジェクトに Group ID 2 を使うと、そのオブジェクトが音量を操作します。"
+ },
+ {
+  "en": "lets you start a specified song",
+  "ja": "指定した曲を再生します。\n各 Channel で同時に再生できる曲は1つです。\nStart, End, FadeIn, FadeOut はミリ秒です。\nPrep：読み込みの遅れを防ぎ、指定した時間に正確に合わせます。再生したい時より前に Prep を使い、再生する時に Load Prep を使います。Prep はチャンネルごとに同時に1つだけです。"
+ },
+ {
+  "en": "lets you change the reverb settings",
+  "ja": "リバーブ（残響）の設定を変更します。\nサウンドエンジンのリバーブは全体で1つだけなので、異なる残響設定の音を同時に鳴らすことはできません。"
+ },
+ {
+  "en": "creates a custom move enter effect",
+  "ja": "移動の登場エフェクトを作ります。\nLength：画面端からどこまで効くか。\nEnter Channel：特定のオブジェクトを対象にします。\nEffect ID：後でこのエフェクトを指定するための番号。\nMoveDist：移動する距離。\nMoveAngle：移動する角度。\nXY Mode：XとYの値を別々に設定します。"
+ },
+ {
+  "en": "creates a custom rotate enter effect",
+  "ja": "回転の登場エフェクトを作ります。\nLength：画面端からどこまで効くか。\nEnter Channel：特定のオブジェクトを対象にします。\nEffect ID：後でこのエフェクトを指定するための番号。\nRotation：回転する角度。正は時計回り、負は反時計回りです。"
+ },
+ {
+  "en": "creates a custom scale enter effect",
+  "ja": "拡大・縮小の登場エフェクトを作ります。\nLength：画面端からどこまで効くか。\nEnter Channel：特定のオブジェクトを対象にします。\nEffect ID：後でこのエフェクトを指定するための番号。\nScaleX / ScaleY：各軸の拡大率。"
+ },
+ {
+  "en": "creates a custom fade enter effect",
+  "ja": "フェードの登場エフェクトを作ります。\nLength：画面端からどこまで効くか。\nEnter Channel：特定のオブジェクトを対象にします。\nEffect ID：後でこのエフェクトを指定するための番号。\nOpacity：画面の端の近くでどれだけ薄くなるか。"
+ },
+ {
+  "en": "creates a custom tint enter effect",
+  "ja": "色合いの登場エフェクトを作ります。\nLength：画面端からどこまで効くか。\nEnter Channel：特定のオブジェクトを対象にします。\nEffect ID：後でこのエフェクトを指定するための番号。\nColor Channel：染める色の参照元。\n%：染める強さ。\nMain / Secondary Only：ベース色かディテール色だけを染めます。\nHSV：元のカラーチャンネルの色を調整します。"
+ },
+ {
+  "en": "stops an enter effect using",
+  "ja": "Enter Channel か Effect ID を指定して、登場エフェクトを停止します。"
+ },
+ {
+  "en": "target enter channel lets you target only objects",
+  "ja": "Target Enter Channel：指定した Enter Channel のオブジェクトだけを対象にします。\nEnter Only / Exit Only：登場時だけ、または退場時だけ効果をかけます。"
+ },
+ {
+  "en": "enter channel is used to set",
+  "ja": "Enter Channel：特定の登場エフェクトを設定します。\nMaterial：特定のイベントと連動させます。\nControlID：リマップ時に特定のオブジェクトを指定できます。"
+ },
+ {
+  "en": "moves objects using target group id within an area",
+  "ja": "Center Group ID の周りの範囲内で、Target Group ID のオブジェクトを移動します。範囲は矢印ボタンと Length（大きさ）で指定します。\n中心との距離に応じて移動量を変えられます。\nDEAP：Area の親を編集しません。\n他の設定は別のページにあります。"
+ },
+ {
+  "en": "rotates objects using target group id within an area",
+  "ja": "Center Group ID の周りの範囲内で、Target Group ID のオブジェクトを回転します。範囲は矢印ボタンと Length（大きさ）で指定します。\n中心との距離に応じて回転量を変えられます。\n他の設定は別のページにあります。"
+ },
+ {
+  "en": "scales objects using target group id within an area",
+  "ja": "Center Group ID の周りの範囲内で、Target Group ID のオブジェクトを拡大・縮小します。範囲は矢印ボタンと Length（大きさ）で指定します。\n中心との距離に応じて大きさの変化量を変えられます。\n他の設定は別のページにあります。"
+ },
+ {
+  "en": "alters objects using target group id within an area",
+  "ja": "Center Group ID の周りの範囲内で、Target Group ID のオブジェクトを変化させます。範囲は矢印ボタンと Length（大きさ）で指定します。\n中心との距離に応じて変化量を変えられます。\n他の設定は別のページにあります。"
+ },
+ {
+  "en": "tints objects using target group id within an area",
+  "ja": "Center Group ID の周りの範囲内で、Target Group ID のオブジェクトの色を変えます。範囲は矢印ボタンと Length（大きさ）で指定します。\n中心との距離に応じて色の変化量を変えられます。\n他の設定は別のページにあります。"
+ },
+ {
+  "en": "fades objects using target group id within an area",
+  "ja": "Center Group ID の周りの範囲内で、Target Group ID のオブジェクトをフェードします。範囲は矢印ボタンと Length（大きさ）で指定します。\n中心との距離に応じて薄さを変えられます。\n他の設定は別のページにあります。"
+ },
+ {
+  "en": "edits the properties of an area trigger",
+  "ja": "Area トリガーの設定を変更します。\nGroup ID か Effect ID で対象を指定します。"
+ },
+ {
+  "en": "stops an area trigger using",
+  "ja": "Effect ID を指定して Area トリガーを停止します。"
+ },
+ {
+  "en": "speed defines how fast the shockwave",
+  "ja": "Speed：衝撃波の速さ。\nStrength：波の中でオブジェクトが歪む強さ。\nThickness：波1つの大きさ。\nMaxSize：波の最大サイズ。\nTimeOff：効果が始まるまでの時間差（秒）。\nTarget：効果の中心にするオブジェクト。\nRelative：画面の移動に追従します。\nInvert：中心へ向かう波にします。"
+ },
+ {
+  "en": "speed defines how fast the shockline",
+  "ja": "Speed：衝撃線の速さ。\nStrength：波の中でオブジェクトが歪む強さ。\nThickness：波1つの大きさ。\nMaxSize：波の最大サイズ。\nWaveW：線の幅。\nTimeOff：効果が始まるまでの時間差（秒）。\nTarget：効果の中心にするオブジェクト。\nFlip / Rotate：効果の向きを変えます。"
+ },
+ {
+  "en": "speed defines how fast the glitch",
+  "ja": "Speed：グリッチの速さ。\nSliceHeight：オブジェクトを切る高さ。\nMaxSliceXOff：切れ端がずれる量。\nMaxColXOff / MaxColYOff：色ずれの各軸の最大値。\nRelative：画面の移動に追従します。"
+ },
+ {
+  "en": "edits how other shader effects work",
+  "ja": "他のシェーダー効果のかかり方を変更します。特定のレイヤーに限定したり、完全に無効にできます。\nDisable All：他のシェーダー効果をすべて無効にします。"
+ },
+ {
+  "en": "applies chromatic aberration in waves",
+  "ja": "グリッチの線とともに、波状の色収差（色ずれ）をかけます。\nSpeed：波の速さ。\nStrength：波の大きさ。\nLineThickness：線の太さ。\nLineStrength：線の不透明度。\nRGBOff：色のずれ幅。\nFadeTime：最終状態になるまでの時間。\nRelativePos：位置に応じて形が変わります。"
+ },
+ {
+  "en": "applies chromatic aberration",
+  "ja": "色収差（色ずれ）をかけます。\nUse X / Y：効果をかける軸。\nTargetX / TargetY：効果の強さ。\nFadeTime：最終状態になるまでの時間。"
+ },
+ {
+  "en": "applies radial blur",
+  "ja": "放射状のぼかしをかけます。\nSize：中心の周りのぼかし量。\nFadeTime：最終状態になるまでの時間。\nIntensity：ぼかしの不透明度。\nRefChannel：カラーチャンネルを参照します。\nFade：端でぼかしが薄れる量。\nScreen OffX / OffY：効果の中心をずらします。\nTarget：中心にするオブジェクト。"
+ },
+ {
+  "en": "creates a lens circle",
+  "ja": "レンズ状の円を作ります。\nSize：円の大きさ。\nStrength：円の不透明度。\nFade：端で薄れる量。\nScreen OffX / OffY：効果の中心をずらします。\nCenterID：中心にするオブジェクト。\nFadeTime：最終状態になるまでの時間。\nTint Channel：円の色に使うカラーチャンネル。"
+ },
+ {
+  "en": "pixelates the screen",
+  "ja": "画面をモザイク（ドット）化します。\nTargetX / TargetY：効果の強さ。\nFadeTime：最終状態になるまでの時間。\nSnap Grid：ドットをゲームのカメラに合わせます。"
+ },
+ {
+  "en": "applies a grayscale filter",
+  "ja": "画面を白黒にします。\nTarget：フィルターの強さ。\nFadeTime：最終状態になるまでの時間。\nTint Channel：染める色のカラーチャンネル。\nUseLum：別の白黒変換方式を使います。"
+ },
+ {
+  "en": "pinches the screen",
+  "ja": "画面を内側へつまむように歪めます。\nTargetX / TargetY：各軸の強さ。\nRadius：効果の範囲。\nScreen OffX / OffY：効果の中心をずらします。\nFadeTime：最終状態になるまでの時間。\nModifier：すべての値に掛ける倍率。"
+ },
+ {
+  "en": "bulges the screen",
+  "ja": "画面を膨らませます。\nBulge：効果の強さ。\nRadius：効果の範囲。\nScreen OffX / OffY：効果の中心をずらします。\nFadeTime：最終状態になるまでの時間。\nTarget：中心にするオブジェクト。"
+ },
+ {
+  "en": "applies motion blur",
+  "ja": "モーションブラー（残像ぼかし）をかけます。\nTargetX / TargetY：各軸のぼかし量。\nFadeTime：最終状態になるまでの時間。\nFade：端でぼかしが薄れる量。\nDualDir：両方向にぼかします。\nTarget：基準にするオブジェクト。\nP1・P2でプレイヤー、Cで画面中央を基準にもできます。"
+ },
+ {
+  "en": "edits colors on the screen",
+  "ja": "画面の色を調整します。\nCR / CG / CB：赤・緑・青をそれぞれどれだけ乗せるか。\nBR / BG / BB：赤・緑・青の明るさ。"
+ },
+ {
+  "en": "changes the hue of the screen",
+  "ja": "画面の色相を変えます。\nDegrees：色をずらす量。\nFadeTime：最終状態になるまでの時間。"
+ },
+ {
+  "en": "inverts colors on the screen",
+  "ja": "画面の色を反転します。\nTarget：フィルターの強さ。\nFadeTime：最終状態になるまでの時間。\nR, G, B：フィルターの色を指定します。\nEditRGB：上の値を編集できるようにします。\nTweenRGB：変化を滑らかにします。\nClampRGB：値を1までに制限します。\nコツ：ClampRGB を使い、R・G・Bのどれかを1より大きくすると、中間の灰色になる現象を避けられます。"
+ },
+ {
+  "en": "applies a sepia filter",
+  "ja": "画面をセピア調にします。\nTarget：フィルターの強さ。\nFadeTime：最終状態になるまでの時間。"
+ },
+ {
+  "en": "splits the screen in several sections",
+  "ja": "画面を複数に分割します。\nUse X / Y：分割する方向。\nTargetX / TargetY：分割数の追加量。\nFadeTime：最終状態になるまでの時間。"
+ },
+ {
+  "en": "shakes the screen for a set duration",
+  "ja": "指定した時間だけ画面を揺らします。\nStrength：揺れの強さ。\nInterval：揺れる間隔。0なら毎フレーム揺れます。\n使いすぎるとプレイしにくくなるので注意。"
+ },
+ {
+  "en": "edit attributes of the selected triggers",
+  "ja": "選択したトリガーの設定を変更します。\nTouch Triggered：プレイヤーが触れると作動します。\nSpawn Triggered：Spawnトリガーから作動します。"
+ },
+ {
+  "en": "allow multi makes it so",
+  "ja": "Allow Multi（Multi Trigger）：何度でも作動できるようになります。"
+ },
+ {
+  "en": "add assigns up to 10 groups",
+  "ja": "Add：選択中のオブジェクトにグループを最大10個割り当てます。\nP：1個のオブジェクトをグループ親にします。\nEditor L1 / L2：エディターレイヤーに置きます。\nZ layer：描画レイヤー。T は手前、B はプレイヤーの後ろです。\nZ order：Z layer 内の描画順。\nCH：チャンネル。\nORD：順番。\nExtra：詳細設定。\nPreview：タッチで切り替わるトリガーをエディターで確認します。\nPlayback：このオブジェクトから再生します。"
+ },
+ {
+  "en": "notouch disables player collision",
+  "ja": "NoTouch：固いオブジェクトの当たり判定を無くします。\nNo Effects：ポータルの演出を無くします。\nPassable：固いブロックを下からすり抜けてジャンプできます。\nHide：不透明度を0にします。\nDont BoostY / BoostX：動くオブジェクトに弾かれるのを軸ごとに無効にします。\nIceBlock, GripSlope, NonStickX, NonStickY, ExtraSticky, ScaleStick はプラットフォーマー向けです。"
+ },
+ {
+  "en": "ensures visibility of every object",
+  "ja": "Group ID の全オブジェクトの表示を保証します。グループ内の1つが画面内にあれば、画面外のものも含めてすべて表示します。\nレベル読み込み時に処理され、後から無効にできません。"
+ },
+ {
+  "en": "select a special color channel as the target",
+  "ja": "対象の Color ID として特殊カラーチャンネルを選びます。"
+ },
+ {
+  "en": "select color channel to apply",
+  "ja": "選択中のオブジェクトに使うカラーチャンネルを選びます。右下で選んだチャンネルの設定を編集できます。\nNext Free：未使用の次の番号を使います（最大999）。\nHSV：チャンネル全体ではなく、選択中のオブジェクトの色相・彩度・明度を変えます。\nCopy / Paste：他のオブジェクトへ素早く適用します。"
+ },
+ {
+  "en": "shows a vertical line for triggers",
+  "ja": "トリガーが作動する位置を縦線で表示します。"
+ },
+ {
+  "en": "shows a horizontal line for triggers",
+  "ja": "トリガーの効果が続く長さを横線で表示します。"
+ },
+ {
+  "en": "draws the hitbox for touch triggered",
+  "ja": "タッチで作動するオブジェクトの当たり判定を表示します。"
+ },
+ {
+  "en": "makes it so that pasting state no longer",
+  "ja": "状態の貼り付けで対象のグループ情報が更新されなくなります。グループの状態はグループ編集画面で直接貼り付けられます。"
+ },
+ {
+  "en": "allows multiple rotation actions to run",
+  "ja": "同じ対象グループに複数の回転を同時に実行できます（2.2より前はできませんでした）。"
+ },
+ {
+  "en": "replaces the player hitbox with a circle",
+  "ja": "円形の当たり判定との接触では、プレイヤーの当たり判定を四角ではなく円にします。接触が検出されない問題の一部が直ります。"
+ },
+ {
+  "en": "makes sure that spawn groups are triggered",
+  "ja": "Spawnのグループが左から右の正しい順番で作動するようにします。"
+ },
+ {
+  "en": "fade in: song starts with a fade in",
+  "ja": "Fade in：曲がフェードインで始まります。\nFade out：レベルの終わりで曲がフェードアウトします。\nOffset：曲の開始位置を変えます。"
+ },
+ {
+  "en": "creates lines in the editor to help synchronize",
+  "ja": "音楽に合わせやすくする線をエディターに表示します。\nBPM：1分あたりの拍数。位置は速度をもとに決まります。\nBPB：1小節の拍数。拍に線が追加されます。"
+ },
+ {
+  "en": "only remove certain objects",
+  "ja": "特定の種類のオブジェクトだけを削除します。\nStatic：ブロック、トゲなど\nDetails：装飾、ポータル、トリガーなど\nCustom：選択中のオブジェクト\nNone：無効"
+ },
+ {
+  "en": "seems pretty obvious what this does",
+  "ja": "何をするかは見れば分かりますよね。\nなぜここを開いたんですか？"
+ },
+ {
+  "en": "restarts in 0.5s instead of 1.0s upon death.",
+  "ja": "死んだ後、1.0秒ではなく0.5秒で再開します。"
+ },
+ {
+  "en": "toggles substeps on, allowing you to click in-between the default normal steps. this may affect performance.",
+  "ja": "サブステップを有効にし、通常のステップの間にもクリックできるようにします。動作が重くなる場合があります。"
+ },
+ {
+  "en": "allows you to click on every step, regardless of your refresh rate. this is beneficial for users below 240 hz.",
+  "ja": "画面のリフレッシュレートに関係なく、すべてのステップでクリックできます。240Hz未満の人に役立ちます。"
+ },
+ {
+  "en": "locks and hides cursor during gameplay.",
+  "ja": "プレイ中、カーソルを固定して隠します。"
+ },
+ {
+  "en": "flips which side controls which player during 2-player mode.",
+  "ja": "2人プレイで、どちら側がどのプレイヤーを操作するかを入れ替えます。"
+ },
+ {
+  "en": "limits player 1 controls to one side even when dual mode is inactive.",
+  "ja": "デュアル状態でなくても、プレイヤー1の操作を片側に限定します。"
+ },
+ {
+  "en": "disables mouse movement when using a controller thumbstick.",
+  "ja": "コントローラーのスティック使用時、マウス操作を無効にします。"
+ },
+ {
+  "en": "ignores creator controls in platformer levels.",
+  "ja": "プラットフォーマーレベルで、制作者が指定した操作設定を無視します。"
+ },
+ {
+  "en": "shows cursor and pause button during gameplay.",
+  "ja": "プレイ中にカーソルとポーズボタンを表示します。"
+ },
+ {
+  "en": "hides the attempt counter when playing levels.",
+  "ja": "レベルのプレイ中、挑戦回数を隠します。"
+ },
+ {
+  "en": "flips the location of the pause button.",
+  "ja": "ポーズボタンの位置を左右反対にします。"
+ },
+ {
+  "en": "disables extra indicators on portals.",
+  "ja": "ポータルの追加の目印を非表示にします。"
+ },
+ {
+  "en": "enables extra indicators on orbs.",
+  "ja": "オーブに追加の目印を表示します。"
+ },
+ {
+  "en": "disables the scaling effect on all orbs.",
+  "ja": "すべてのオーブの拡大縮小の演出を無効にします。"
+ },
+ {
+  "en": "disables the scaling effect on only trigger orbs.",
+  "ja": "トリガーオーブの拡大縮小の演出だけを無効にします。"
+ },
+ {
+  "en": "disables shake effects.",
+  "ja": "画面の揺れを無効にします。"
+ },
+ {
+  "en": "disables the shake effect that happens upon death.",
+  "ja": "死んだ時の画面の揺れを無効にします。"
+ },
+ {
+  "en": "disables the effect that happens upon changing gravity.",
+  "ja": "重力が変わる時の演出を無効にします。"
+ },
+ {
+  "en": "sets player icon in mini mode to default.",
+  "ja": "ミニモードのプレイヤーアイコンを標準のものにします。"
+ },
+ {
+  "en": "toggles between main and secondary color for the teleport effect in spider mode.",
+  "ja": "スパイダーの瞬間移動エフェクトの色を、メインカラーとサブカラーで切り替えます。"
+ },
+ {
+  "en": "toggles between main and secondary color for the fire effect from dash orbs.",
+  "ja": "ダッシュオーブの炎エフェクトの色を、メインカラーとサブカラーで切り替えます。"
+ },
+ {
+  "en": "toggles between main and secondary color for the trail in wave mode.",
+  "ja": "ウェーブの軌跡の色を、メインカラーとサブカラーで切り替えます。"
+ },
+ {
+  "en": "hides the player trail in all modes except wave, including the trail from orbs and pads.",
+  "ja": "ウェーブ以外の全モードで軌跡を隠します。オーブやパッドの軌跡も含みます。"
+ },
+ {
+  "en": "hides the trail in wave mode.",
+  "ja": "ウェーブの軌跡を隠します。"
+ },
+ {
+  "en": "hides text in the top left when using start positions or ignore damage.",
+  "ja": "開始位置やダメージ無効を使う時に出る、左上の文字を隠します。"
+ },
+ {
+  "en": "shows a hitbox trail when you die, in normal and practice mode.",
+  "ja": "ノーマルモードと練習モードで死んだ時、当たり判定の軌跡を表示します。"
+ },
+ {
+  "en": "draws the hitbox trail in solid red with no fade. easier to see on some backgrounds.",
+  "ja": "当たり判定の軌跡を、薄れない赤一色で描きます。背景によっては見やすくなります。"
+ },
+ {
+  "en": "shows full normal and practice mode progress bars in the pause menu instead of active session only.",
+  "ja": "ポーズ画面の進行バーに、今回の分だけでなくノーマルと練習の全体の記録を表示します。"
+ },
+ {
+  "en": "hides the checkpoint buttons shown in practice mode.",
+  "ja": "練習モードのチェックポイントボタンを隠します。"
+ },
+ {
+  "en": "hides the attempt counter when playing levels in practice mode.",
+  "ja": "練習モードのプレイ中、挑戦回数を隠します。"
+ },
+ {
+  "en": "places checkpoints automatically in practice mode.",
+  "ja": "練習モードでチェックポイントを自動で置きます。"
+ },
+ {
+  "en": "disables automatic checkpoints when using startpos in practice mode.",
+  "ja": "練習モードで開始位置を使う時、自動チェックポイントを無効にします。"
+ },
+ {
+  "en": "tries to place checkpoints more often in practice mode.",
+  "ja": "練習モードでチェックポイントをより頻繁に置くようにします。"
+ },
+ {
+  "en": "shows death effects in practice mode.",
+  "ja": "練習モードでも死亡エフェクトを表示します。"
+ },
+ {
+  "en": "skips on death triggers and extra reset time in practice mode.",
+  "ja": "練習モードで、死亡トリガーの演出と追加のリセット時間を省略します。"
+ },
+ {
+  "en": "plays normal music in sync to editor levels in practice mode.",
+  "ja": "練習モードで、エディターのレベルの曲を通常通り同期して流します。"
+ },
+ {
+  "en": "disables the player's hitbox in practice mode (if hitboxes are shown).",
+  "ja": "練習モードでプレイヤーの当たり判定を無効にします（当たり判定を表示している場合）。"
+ },
+ {
+  "en": "shows a hitbox trail in practice mode.",
+  "ja": "練習モードで当たり判定の軌跡を表示します。"
+ },
+ {
+  "en": "uses the classic grid layout for move buttons instead of the d-pad layout.",
+  "ja": "移動ボタンを十字キー型ではなく、従来のマス目型の配置にします。"
+ },
+ {
+  "en": "place the dpad on the right side of the move menu.",
+  "ja": "移動メニューの右側に十字キーを置きます。"
+ },
+ {
+  "en": "hides the zoom label when zooming.",
+  "ja": "拡大縮小する時、倍率の表示を隠します。"
+ },
+ {
+  "en": "shows a trail of previous hitboxes while playtesting. the trail stays until the next playtest.",
+  "ja": "テストプレイ中、過去の当たり判定の軌跡を表示します。軌跡は次のテストプレイまで残ります。"
+ },
+ {
+  "en": "stops the warp anchor point from snapping to corners, midpoints and the grid.",
+  "ja": "ワープの基準点が、角・中点・グリッドに吸着しないようにします。"
+ },
+ {
+  "en": "disables pinch to zoom and two-finger panning in the editor.",
+  "ja": "エディターで、ピンチでの拡大縮小と2本指の移動を無効にします。"
+ },
+ {
+  "en": "hides the cross marking the camera center in preview mode.",
+  "ja": "プレビューモードで、カメラの中心を示す十字を隠します。"
+ },
+ {
+  "en": "plays normal music in practice mode in main and online levels. requires the music unlocker.",
+  "ja": "公式レベルとオンラインレベルの練習モードで、通常の曲を流します。ミュージックアンロッカーが必要です。"
+ },
+ {
+  "en": "saves custom songs in a different directory. may fix custom songs not working.",
+  "ja": "カスタム曲を別のフォルダに保存します。カスタム曲が使えない時に直る場合があります。"
+ },
+ {
+  "en": "removes the alert shown when starting levels without the song downloaded.",
+  "ja": "曲を未ダウンロードのままレベルを開始する時の警告を出さないようにします。"
+ },
+ {
+  "en": "stops automatic deletion of custom songs. this is done by default to save space.",
+  "ja": "カスタム曲の自動削除を止めます。通常は容量節約のため自動で削除されます。"
+ },
+ {
+  "en": "lowers audio sampling rate from 44100 hz to 24000 hz. requires restarting to take effect.",
+  "ja": "音声のサンプリングレートを44100Hzから24000Hzに下げます。反映には再起動が必要です。"
+ },
+ {
+  "en": "increases the audio buffer size, which may fix certain issues. do not enable if audio is working fine. causes a slight more audio delay. requires restarting to take effect.",
+  "ja": "音声のバッファを大きくします。不具合が直る場合があります。音が正常なら有効にしないでください。音の遅れが少し増えます。反映には再起動が必要です。"
+ },
+ {
+  "en": "increases draw capacity for batch nodes at level start. can improve performance on some levels, but may cause issues on low-end devices.",
+  "ja": "レベル開始時の描画の上限を増やします。一部のレベルで軽くなりますが、性能の低い端末では不具合が出る場合があります。"
+ },
+ {
+  "en": "enables low detail mode on levels that support it automatically.",
+  "ja": "対応しているレベルで、低画質モードを自動で有効にします。"
+ },
+ {
+  "en": "removes the alert shown when starting levels with a high object count.",
+  "ja": "オブジェクトが多いレベルを開始する時の警告を出さないようにします。"
+ },
+ {
+  "en": "removes glow and enter effects while in low detail mode. levels without ldm show ldm lite.",
+  "ja": "低画質モード中、光と出現エフェクトを消します。低画質モードがないレベルは簡易版になります。"
+ },
+ {
+  "en": "increases maximum locally saved levels from 10 to 100. this refers to level data, not statistics. enabling this can make your save file considerably larger, so keeping the option off is recommended for quicker saving.",
+  "ja": "端末に保存できるレベルの上限を10から100に増やします。対象はレベルのデータで、統計ではありません。有効にするとセーブデータがかなり大きくなる場合があるため、保存を速くするにはオフがおすすめです。"
+ },
+ {
+  "en": "saves level statistics as usual, but levels need to be redownloaded every time you restart the game. makes saving and loading faster.",
+  "ja": "レベルの統計は通常通り保存しますが、ゲームを再起動するたびにレベルの再ダウンロードが必要になります。保存と読み込みが速くなります。"
+ },
+ {
+  "en": "saves gauntlet levels locally so they do not have to be redownloaded. increases save time but helpful if you have poor connection.",
+  "ja": "ガントレットのレベルを端末に保存し、再ダウンロードを不要にします。保存時間は延びますが、通信が不安定な時に役立ちます。"
+ },
+ {
+  "en": "disables anti-aliasing on shader effects.",
+  "ja": "シェーダー効果のアンチエイリアスを無効にします。"
+ },
+ {
+  "en": "shows more comments per page. why not?",
+  "ja": "1ページに表示するコメントを増やします。やらない理由はある？"
+ },
+ {
+  "en": "loads comments automatically.",
+  "ja": "コメントを自動で読み込みます。"
+ },
+ {
+  "en": "makes completed levels filter based only on percentage from update 2.1. useful to rebeat levels for mana orbs.",
+  "ja": "クリア済みの絞り込みを、アップデート2.1以降の％だけで判定します。マナオーブを集めるためにもう一度クリアする時に便利です。"
+ },
+ {
+  "en": "increases created and saved levels per page from 10 to 20.",
+  "ja": "作成したレベルと保存したレベルの1ページの表示数を、10から20に増やします。"
+ },
+ {
+  "en": "places new levels last in the saved levels list. useful if you want to manually move levels to the top.",
+  "ja": "新しいレベルを、保存レベル一覧の最後に追加します。手動で上に移動したい人に便利です。"
+ },
+ {
+  "en": "shows decimals in level progress.",
+  "ja": "レベルの進行度を小数点以下まで表示します。"
+ },
+ {
+  "en": "toggles viewing the leaderboard percentage you have on levels. to upload your level progress to the level leaderboard, you need to replay levels completed before 2.11.",
+  "ja": "レベルのランキングに出る自分の％の表示を切り替えます。進行度を登録するには、2.11より前にクリアしたレベルを遊び直す必要があります。"
+ },
+ {
+  "en": "does not do anything... well, nothing useful.",
+  "ja": "何もしません……まあ、役に立つことは何も。"
+ },
+ {
+  "en": "adds an extra confirmation window when exiting levels.",
+  "ja": "レベルを終了する時、確認画面を追加します。"
+ },
+ {
+  "en": "makes transitions between menu pages faster.",
+  "ja": "メニューの画面切り替えを速くします。"
+ },
+ {
+  "en": "stops the game from automatically saving checkpoints on platformer levels. existing saves are kept until you clear them.",
+  "ja": "プラットフォーマーレベルで、チェックポイントの自動保存を止めます。既存のセーブは消去するまで残ります。"
+ },
+ {
+  "en": "hides the report, admin panel and mod chat buttons. for streaming.",
+  "ja": "通報、管理パネル、モデレーターチャットのボタンを隠します。配信向けです。"
+ },
+ {
+  "en": "offset the game music in milliseconds.",
+  "ja": "ゲームの曲のタイミングをミリ秒単位でずらします。"
+ },
+ {
+  "en": "shows hitboxes while in practice mode.",
+  "ja": "練習モードで当たり判定を表示します。"
+ },
+ {
+  "en": "shows hitboxes upon death in both normal and practice mode.",
+  "ja": "ノーマルモードと練習モードで、死んだ時に当たり判定を表示します。"
+ },
+ {
+  "en": "you need a music unlocker to play normal music in practice mode.",
+  "ja": "練習モードで通常の曲を流すには、ミュージックアンロッカーが必要です。"
+ },
+ {
+  "en": "adjust visual and gameplay settings for this level. these changes only affect how you experience the level and do not impact other players.",
+  "ja": "このレベルの映像とゲームプレイの設定を調整します。変更は自分の遊び方にだけ影響し、他のプレイヤーには影響しません。"
+ },
+ {
+  "en": "force enable click between steps on this level regardless of the global setting.",
+  "ja": "全体の設定に関係なく、このレベルでステップ間クリックを強制的に有効にします。"
+ },
+ {
+  "en": "force disable click between steps on this level regardless of the global setting.",
+  "ja": "全体の設定に関係なく、このレベルでステップ間クリックを強制的に無効にします。"
+ },
+ {
+  "en": "force enable checkpoint saving on this level, even if auto-save is globally disabled.",
+  "ja": "全体で自動保存が無効でも、このレベルではチェックポイントの保存を強制的に有効にします。"
+ },
+ {
+  "en": "changing ldm will delete your saved checkpoint for this level.",
+  "ja": "低画質モードを切り替えると、このレベルの保存されたチェックポイントが削除されます。"
+ },
+ {
+  "en": "restarts level upon death automatically.",
+  "ja": "死んだら自動で再開します。"
+ },
+ {
+  "en": "scroll wheel speed in menus and the editor.",
+  "ja": "メニューとエディターでのスクロールホイールの速さです。"
+ },
+ {
+  "en": "you cannot edit global controls while custom level controls are active.",
+  "ja": "レベル専用の操作設定が有効な間は、全体の操作設定を編集できません。"
+ },
+ {
+  "en": "gameplay recording is not supported on this device.",
+  "ja": "この端末はプレイの録画に対応していません。"
+ },
+ {
+  "en": "skips on death trigger effects and any extended reset time from an options trigger while in practice mode.",
+  "ja": "練習モードで、死亡トリガーの演出と、オプショントリガーによる追加のリセット時間を省略します。"
+ },
+ {
+  "en": "no changes have been made.",
+  "ja": "変更はありません。"
+ },
+ {
+  "en": "makes some optimizations that can reduce lag. disable if game speed becomes inconsistent.",
+  "ja": "処理を最適化して、カクつきを減らす場合があります。ゲームの速さが不安定になる場合はオフにしてください。"
+ },
+ {
+  "en": "shows frames per second while playing.",
+  "ja": "プレイ中に1秒あたりのフレーム数（FPS）を表示します。"
+ },
+ {
+  "en": "safe mode blocks comments, posts, messages, friend requests, user search and uploads. online levels are limited to featured, daily, weekly, events, gauntlets and map packs. social links are hidden. account privacy is set to block messages, friend requests and comments.",
+  "ja": "セーフモードは、コメント、投稿、メッセージ、フレンド申請、ユーザー検索、アップロードを制限します。オンラインレベルは注目、デイリー、ウィークリー、イベント、ガントレット、マップパックに限られます。SNSリンクは非表示になり、アカウントはメッセージ、フレンド申請、コメントを拒否する設定になります。"
+ },
+ {
+  "en": "offline mode blocks everything safe mode blocks, plus online levels, profiles and leaderboards.",
+  "ja": "オフラインモードは、セーフモードの制限に加えて、オンラインレベル、プロフィール、ランキングも制限します。"
+ },
+ {
+  "en": "hides level comments and blocks posting them.",
+  "ja": "レベルのコメントを非表示にし、投稿もできないようにします。"
+ },
+ {
+  "en": "hides account posts and blocks posting them.",
+  "ja": "アカウントの投稿を非表示にし、投稿もできないようにします。"
+ },
+ {
+  "en": "blocks messages, group chats and friend requests. account privacy is set to block them and the comment history is hidden, like safe mode.",
+  "ja": "メッセージ、グループチャット、フレンド申請を制限します。セーフモードと同じく、アカウントはそれらを拒否する設定になり、コメント履歴は非表示になります。"
+ },
+ {
+  "en": "limits online levels to featured, daily, weekly, events, gauntlets and map packs.",
+  "ja": "オンラインレベルを、注目、デイリー、ウィークリー、イベント、ガントレット、マップパックに限定します。"
+ },
+ {
+  "en": "clears the saved checkpoint on all platformer levels.",
+  "ja": "すべてのプラットフォーマーレベルの保存されたチェックポイントを消去します。"
+ },
+ {
+  "en": "stats and best runs are kept.",
+  "ja": "統計とベスト記録は残ります。"
+ },
+ {
+  "en": "this will clear all platformer saves, including favorites.",
+  "ja": "お気に入りを含む、すべてのプラットフォーマーのセーブを消去します。"
+ },
+ {
+  "en": "this will clear platformer saves on all non-favorite levels.",
+  "ja": "お気に入りでないレベルのプラットフォーマーのセーブを消去します。"
+ },
+ {
+  "en": "by default, online backup keeps platformer saves only for favorite levels.",
+  "ja": "標準では、オンラインバックアップはお気に入りレベルのプラットフォーマーのセーブだけを保存します。"
+ },
+ {
+  "en": "enable this to exclude those too, so no platformer saves are backed up.",
+  "ja": "これを有効にすると、それらも除外し、プラットフォーマーのセーブはバックアップされません。"
+ },
+ {
+  "en": "reset all keybinds to default?",
+  "ja": "すべてのキー割り当てを初期状態に戻しますか？"
+ },
+ {
+  "en": "this will clear all platformer saves, including favorites. continue?",
+  "ja": "お気に入りを含む、すべてのプラットフォーマーのセーブを消去します。続けますか？"
+ },
+ {
+  "en": "this will clear platformer saves on all non-favorite levels. continue?",
+  "ja": "お気に入りでないレベルのプラットフォーマーのセーブを消去します。続けますか？"
+ },
+ {
+  "en": "clears the saved checkpoint on all platformer levels. stats and best runs are kept.",
+  "ja": "すべてのプラットフォーマーレベルの保存されたチェックポイントを消去します。統計とベスト記録は残ります。"
+ },
+ {
+  "en": "by default, online backup keeps platformer saves only for favorite levels. enable this to exclude those too, so no platformer saves are backed up.",
+  "ja": "標準では、オンラインバックアップはお気に入りレベルのプラットフォーマーのセーブだけを保存します。これを有効にすると、それらも除外し、プラットフォーマーのセーブはバックアップされません。"
+ }
 ]

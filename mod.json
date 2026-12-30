@@ -5,7 +5,7 @@
 	},
 	"id": "myname.trigger-ja",
 	"name": "Translate into Japanese",
-	"version": "v1.2.0",
+	"version": "v1.3.0",
 	"developer": "myname",
 	"description": "GDの画面の文字と説明を日本語で表示します。",
 	"resources": {
