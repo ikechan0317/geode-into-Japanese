@@ -122,8 +122,8 @@ class $modify(JapaneseAlertLayer, FLAlertLayer) {
             return false;
         }
 
-        // エディターの中の、ボタンが1つの説明ポップアップだけが対象
-        if (btn2 || !LevelEditorLayer::get() || !m_buttonMenu) return true;
+        // ボタンが1つの説明ポップアップが対象（ゲーム全体）
+        if (btn2 || !m_buttonMenu) return true;
 
         auto japanese = findTranslation(english);
         if (japanese.empty()) {

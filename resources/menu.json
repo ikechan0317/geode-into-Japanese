@@ -322,5 +322,737 @@
  {
   "en": "Time",
   "ja": "時間"
+ },
+ {
+  "en": "Play",
+  "ja": "プレイ"
+ },
+ {
+  "en": "Edit",
+  "ja": "編集"
+ },
+ {
+  "en": "Delete",
+  "ja": "削除"
+ },
+ {
+  "en": "Cancel",
+  "ja": "キャンセル"
+ },
+ {
+  "en": "OK",
+  "ja": "OK"
+ },
+ {
+  "en": "Yes",
+  "ja": "はい"
+ },
+ {
+  "en": "No",
+  "ja": "いいえ"
+ },
+ {
+  "en": "Back",
+  "ja": "戻る"
+ },
+ {
+  "en": "Close",
+  "ja": "閉じる"
+ },
+ {
+  "en": "Submit",
+  "ja": "送信"
+ },
+ {
+  "en": "Search",
+  "ja": "検索"
+ },
+ {
+  "en": "Create",
+  "ja": "作成"
+ },
+ {
+  "en": "Saved",
+  "ja": "保存済み"
+ },
+ {
+  "en": "Online",
+  "ja": "オンライン"
+ },
+ {
+  "en": "Levels",
+  "ja": "レベル"
+ },
+ {
+  "en": "Level",
+  "ja": "レベル"
+ },
+ {
+  "en": "My Levels",
+  "ja": "自分のレベル"
+ },
+ {
+  "en": "Featured",
+  "ja": "注目"
+ },
+ {
+  "en": "Daily",
+  "ja": "デイリー"
+ },
+ {
+  "en": "Weekly",
+  "ja": "ウィークリー"
+ },
+ {
+  "en": "Hall Of Fame",
+  "ja": "殿堂"
+ },
+ {
+  "en": "Map Packs",
+  "ja": "マップパック"
+ },
+ {
+  "en": "Gauntlets",
+  "ja": "ガントレット"
+ },
+ {
+  "en": "Quests",
+  "ja": "クエスト"
+ },
+ {
+  "en": "Leaderboards",
+  "ja": "ランキング"
+ },
+ {
+  "en": "Friends",
+  "ja": "フレンド"
+ },
+ {
+  "en": "Messages",
+  "ja": "メッセージ"
+ },
+ {
+  "en": "Requests",
+  "ja": "申請"
+ },
+ {
+  "en": "Comments",
+  "ja": "コメント"
+ },
+ {
+  "en": "Profile",
+  "ja": "プロフィール"
+ },
+ {
+  "en": "Login",
+  "ja": "ログイン"
+ },
+ {
+  "en": "Log In",
+  "ja": "ログイン"
+ },
+ {
+  "en": "Register",
+  "ja": "新規登録"
+ },
+ {
+  "en": "Logout",
+  "ja": "ログアウト"
+ },
+ {
+  "en": "Sync",
+  "ja": "同期"
+ },
+ {
+  "en": "Backup",
+  "ja": "バックアップ"
+ },
+ {
+  "en": "Unlink Account",
+  "ja": "アカウント連携解除"
+ },
+ {
+  "en": "Refresh Login",
+  "ja": "再ログイン"
+ },
+ {
+  "en": "More",
+  "ja": "その他"
+ },
+ {
+  "en": "Info",
+  "ja": "情報"
+ },
+ {
+  "en": "Update",
+  "ja": "更新"
+ },
+ {
+  "en": "Upload",
+  "ja": "アップロード"
+ },
+ {
+  "en": "Download",
+  "ja": "ダウンロード"
+ },
+ {
+  "en": "Share",
+  "ja": "共有"
+ },
+ {
+  "en": "Copy",
+  "ja": "コピー"
+ },
+ {
+  "en": "Paste",
+  "ja": "貼り付け"
+ },
+ {
+  "en": "Duplicate",
+  "ja": "複製"
+ },
+ {
+  "en": "Move",
+  "ja": "移動"
+ },
+ {
+  "en": "Rotate",
+  "ja": "回転"
+ },
+ {
+  "en": "Scale",
+  "ja": "拡大縮小"
+ },
+ {
+  "en": "Color",
+  "ja": "色"
+ },
+ {
+  "en": "Group",
+  "ja": "グループ"
+ },
+ {
+  "en": "Build",
+  "ja": "建設"
+ },
+ {
+  "en": "Swipe",
+  "ja": "スワイプ"
+ },
+ {
+  "en": "Snap",
+  "ja": "吸着"
+ },
+ {
+  "en": "Free Move",
+  "ja": "自由移動"
+ },
+ {
+  "en": "Undo",
+  "ja": "元に戻す"
+ },
+ {
+  "en": "Redo",
+  "ja": "やり直し"
+ },
+ {
+  "en": "Deselect",
+  "ja": "選択解除"
+ },
+ {
+  "en": "Edit Object",
+  "ja": "オブジェクト編集"
+ },
+ {
+  "en": "Edit Group",
+  "ja": "グループ編集"
+ },
+ {
+  "en": "Edit Special",
+  "ja": "特殊編集"
+ },
+ {
+  "en": "Copy+Color",
+  "ja": "色もコピー"
+ },
+ {
+  "en": "Paste Color",
+  "ja": "色を貼り付け"
+ },
+ {
+  "en": "Paste State",
+  "ja": "状態を貼り付け"
+ },
+ {
+  "en": "Go To Layer",
+  "ja": "レイヤーへ移動"
+ },
+ {
+  "en": "Normal",
+  "ja": "ノーマル"
+ },
+ {
+  "en": "Easy",
+  "ja": "イージー"
+ },
+ {
+  "en": "Hard",
+  "ja": "ハード"
+ },
+ {
+  "en": "Harder",
+  "ja": "ハーダー"
+ },
+ {
+  "en": "Insane",
+  "ja": "インセーン"
+ },
+ {
+  "en": "Demon",
+  "ja": "デーモン"
+ },
+ {
+  "en": "Auto",
+  "ja": "オート"
+ },
+ {
+  "en": "Easy Demon",
+  "ja": "イージーデーモン"
+ },
+ {
+  "en": "Medium Demon",
+  "ja": "ミディアムデーモン"
+ },
+ {
+  "en": "Hard Demon",
+  "ja": "ハードデーモン"
+ },
+ {
+  "en": "Insane Demon",
+  "ja": "インセーンデーモン"
+ },
+ {
+  "en": "Extreme Demon",
+  "ja": "エクストリームデーモン"
+ },
+ {
+  "en": "Tiny",
+  "ja": "超短い"
+ },
+ {
+  "en": "Short",
+  "ja": "短い"
+ },
+ {
+  "en": "Medium",
+  "ja": "普通"
+ },
+ {
+  "en": "Long",
+  "ja": "長い"
+ },
+ {
+  "en": "XL",
+  "ja": "超長い"
+ },
+ {
+  "en": "Platformer",
+  "ja": "プラットフォーマー"
+ },
+ {
+  "en": "Normal Mode",
+  "ja": "ノーマルモード"
+ },
+ {
+  "en": "Practice Mode",
+  "ja": "練習モード"
+ },
+ {
+  "en": "New Best!",
+  "ja": "新記録！"
+ },
+ {
+  "en": "Total Attempts",
+  "ja": "総挑戦回数"
+ },
+ {
+  "en": "Total Jumps",
+  "ja": "総ジャンプ回数"
+ },
+ {
+  "en": "Downloads",
+  "ja": "ダウンロード数"
+ },
+ {
+  "en": "Likes",
+  "ja": "高評価"
+ },
+ {
+  "en": "Length",
+  "ja": "長さ"
+ },
+ {
+  "en": "Stars",
+  "ja": "星"
+ },
+ {
+  "en": "Moons",
+  "ja": "月"
+ },
+ {
+  "en": "Orbs",
+  "ja": "オーブ"
+ },
+ {
+  "en": "Diamonds",
+  "ja": "ダイヤ"
+ },
+ {
+  "en": "User Coins",
+  "ja": "ユーザーコイン"
+ },
+ {
+  "en": "Demons",
+  "ja": "デーモン数"
+ },
+ {
+  "en": "Creator Points",
+  "ja": "制作者ポイント"
+ },
+ {
+  "en": "Global",
+  "ja": "全体"
+ },
+ {
+  "en": "Creators",
+  "ja": "制作者"
+ },
+ {
+  "en": "Top",
+  "ja": "上位"
+ },
+ {
+  "en": "Recent",
+  "ja": "新着"
+ },
+ {
+  "en": "Trending",
+  "ja": "急上昇"
+ },
+ {
+  "en": "Magic",
+  "ja": "マジック"
+ },
+ {
+  "en": "Awarded",
+  "ja": "評価済み"
+ },
+ {
+  "en": "Followed",
+  "ja": "フォロー中"
+ },
+ {
+  "en": "Most Liked",
+  "ja": "高評価順"
+ },
+ {
+  "en": "Most Downloaded",
+  "ja": "DL順"
+ },
+ {
+  "en": "Filters",
+  "ja": "絞り込み"
+ },
+ {
+  "en": "Difficulty",
+  "ja": "難易度"
+ },
+ {
+  "en": "Completed",
+  "ja": "クリア済み"
+ },
+ {
+  "en": "Uncompleted",
+  "ja": "未クリア"
+ },
+ {
+  "en": "Original",
+  "ja": "オリジナル"
+ },
+ {
+  "en": "Coins",
+  "ja": "コイン"
+ },
+ {
+  "en": "Two Player",
+  "ja": "2人プレイ"
+ },
+ {
+  "en": "Song",
+  "ja": "曲"
+ },
+ {
+  "en": "Custom",
+  "ja": "カスタム"
+ },
+ {
+  "en": "Normal Song",
+  "ja": "公式の曲"
+ },
+ {
+  "en": "Select Song",
+  "ja": "曲を選ぶ"
+ },
+ {
+  "en": "Get Song Info",
+  "ja": "曲の情報を取得"
+ },
+ {
+  "en": "Name",
+  "ja": "名前"
+ },
+ {
+  "en": "Description",
+  "ja": "説明"
+ },
+ {
+  "en": "Password",
+  "ja": "パスワード"
+ },
+ {
+  "en": "Username",
+  "ja": "ユーザー名"
+ },
+ {
+  "en": "Email",
+  "ja": "メール"
+ },
+ {
+  "en": "Icons",
+  "ja": "アイコン"
+ },
+ {
+  "en": "Shop",
+  "ja": "ショップ"
+ },
+ {
+  "en": "Unlock",
+  "ja": "解除"
+ },
+ {
+  "en": "Locked",
+  "ja": "未解除"
+ },
+ {
+  "en": "Buy",
+  "ja": "購入"
+ },
+ {
+  "en": "Achievements",
+  "ja": "実績"
+ },
+ {
+  "en": "Statistics",
+  "ja": "統計"
+ },
+ {
+  "en": "Rewards",
+  "ja": "報酬"
+ },
+ {
+  "en": "Claim",
+  "ja": "受け取る"
+ },
+ {
+  "en": "Skip",
+  "ja": "スキップ"
+ },
+ {
+  "en": "Next",
+  "ja": "次へ"
+ },
+ {
+  "en": "Previous",
+  "ja": "前へ"
+ },
+ {
+  "en": "Page",
+  "ja": "ページ"
+ },
+ {
+  "en": "Loading",
+  "ja": "読み込み中"
+ },
+ {
+  "en": "Loading...",
+  "ja": "読み込み中…"
+ },
+ {
+  "en": "Failed",
+  "ja": "失敗"
+ },
+ {
+  "en": "Error",
+  "ja": "エラー"
+ },
+ {
+  "en": "Success",
+  "ja": "成功"
+ },
+ {
+  "en": "Warning",
+  "ja": "注意"
+ },
+ {
+  "en": "Notice",
+  "ja": "お知らせ"
+ },
+ {
+  "en": "Report",
+  "ja": "通報"
+ },
+ {
+  "en": "Block",
+  "ja": "ブロック"
+ },
+ {
+  "en": "Unblock",
+  "ja": "ブロック解除"
+ },
+ {
+  "en": "Follow",
+  "ja": "フォロー"
+ },
+ {
+  "en": "Unfollow",
+  "ja": "フォロー解除"
+ },
+ {
+  "en": "Send",
+  "ja": "送る"
+ },
+ {
+  "en": "Reply",
+  "ja": "返信"
+ },
+ {
+  "en": "Accept",
+  "ja": "承認"
+ },
+ {
+  "en": "Remove",
+  "ja": "取り消す"
+ },
+ {
+  "en": "Friend Request",
+  "ja": "フレンド申請"
+ },
+ {
+  "en": "Add Friend",
+  "ja": "フレンドに追加"
+ },
+ {
+  "en": "Objects",
+  "ja": "オブジェクト数"
+ },
+ {
+  "en": "Verify",
+  "ja": "認証"
+ },
+ {
+  "en": "Unlisted",
+  "ja": "非公開"
+ },
+ {
+  "en": "Public",
+  "ja": "公開"
+ },
+ {
+  "en": "Version",
+  "ja": "バージョン"
+ },
+ {
+  "en": "Folder",
+  "ja": "フォルダ"
+ },
+ {
+  "en": "New",
+  "ja": "新規"
+ },
+ {
+  "en": "Import",
+  "ja": "取り込み"
+ },
+ {
+  "en": "Export",
+  "ja": "書き出し"
+ },
+ {
+  "en": "Reset",
+  "ja": "リセット"
+ },
+ {
+  "en": "Default",
+  "ja": "初期値"
+ },
+ {
+  "en": "Enable",
+  "ja": "有効にする"
+ },
+ {
+  "en": "Disable",
+  "ja": "無効にする"
+ },
+ {
+  "en": "Enabled",
+  "ja": "有効"
+ },
+ {
+  "en": "Disabled",
+  "ja": "無効"
+ },
+ {
+  "en": "Installed",
+  "ja": "インストール済み"
+ },
+ {
+  "en": "Updates",
+  "ja": "更新"
+ },
+ {
+  "en": "Install",
+  "ja": "インストール"
+ },
+ {
+  "en": "Uninstall",
+  "ja": "アンインストール"
+ },
+ {
+  "en": "Changelog",
+  "ja": "更新履歴"
+ },
+ {
+  "en": "Details",
+  "ja": "詳細"
+ },
+ {
+  "en": "About",
+  "ja": "概要"
+ },
+ {
+  "en": "Developer",
+  "ja": "開発者"
+ },
+ {
+  "en": "Restart Game",
+  "ja": "ゲームを再起動"
+ },
+ {
+  "en": "Sort",
+  "ja": "並び替え"
+ },
+ {
+  "en": "Open Folder",
+  "ja": "フォルダを開く"
  }
 ]
