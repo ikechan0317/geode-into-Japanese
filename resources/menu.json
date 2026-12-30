@@ -1,0 +1,326 @@
+[
+ {
+  "en": "Options",
+  "ja": "オプション"
+ },
+ {
+  "en": "Account",
+  "ja": "アカウント"
+ },
+ {
+  "en": "How To Play",
+  "ja": "遊び方"
+ },
+ {
+  "en": "Rate",
+  "ja": "評価"
+ },
+ {
+  "en": "Songs",
+  "ja": "曲"
+ },
+ {
+  "en": "Help",
+  "ja": "ヘルプ"
+ },
+ {
+  "en": "Vault",
+  "ja": "金庫"
+ },
+ {
+  "en": "Menu",
+  "ja": "メニュー"
+ },
+ {
+  "en": "Practice",
+  "ja": "練習"
+ },
+ {
+  "en": "Resume",
+  "ja": "再開"
+ },
+ {
+  "en": "Restart",
+  "ja": "やり直す"
+ },
+ {
+  "en": "Exit",
+  "ja": "終了"
+ },
+ {
+  "en": "Music",
+  "ja": "音楽"
+ },
+ {
+  "en": "SFX",
+  "ja": "効果音"
+ },
+ {
+  "en": "Auto-Retry",
+  "ja": "自動リトライ"
+ },
+ {
+  "en": "Auto-Checkpoints",
+  "ja": "自動チェックポイント"
+ },
+ {
+  "en": "Progress Bar",
+  "ja": "進行バー"
+ },
+ {
+  "en": "Show Percent",
+  "ja": "％を表示"
+ },
+ {
+  "en": "Record",
+  "ja": "録画"
+ },
+ {
+  "en": "Controls",
+  "ja": "操作"
+ },
+ {
+  "en": "Video",
+  "ja": "映像"
+ },
+ {
+  "en": "Graphics",
+  "ja": "画質"
+ },
+ {
+  "en": "Settings",
+  "ja": "設定"
+ },
+ {
+  "en": "Save and Play",
+  "ja": "保存してプレイ"
+ },
+ {
+  "en": "Save and Exit",
+  "ja": "保存して終了"
+ },
+ {
+  "en": "Save",
+  "ja": "保存"
+ },
+ {
+  "en": "Load",
+  "ja": "読み込み"
+ },
+ {
+  "en": "Exit without Save",
+  "ja": "保存せず終了"
+ },
+ {
+  "en": "Uncheck Portals",
+  "ja": "ポータル解除"
+ },
+ {
+  "en": "Re-Group",
+  "ja": "グループ再設定"
+ },
+ {
+  "en": "Build Helper",
+  "ja": "建設補助"
+ },
+ {
+  "en": "Create Loop",
+  "ja": "ループ作成"
+ },
+ {
+  "en": "Create Edges",
+  "ja": "縁を作成"
+ },
+ {
+  "en": "Create Outlines",
+  "ja": "輪郭を作成"
+ },
+ {
+  "en": "Show Grid",
+  "ja": "グリッド表示"
+ },
+ {
+  "en": "Show Object Info",
+  "ja": "オブジェクト情報"
+ },
+ {
+  "en": "Show Ground",
+  "ja": "地面を表示"
+ },
+ {
+  "en": "Show Hitboxes",
+  "ja": "当たり判定を表示"
+ },
+ {
+  "en": "Preview Mode",
+  "ja": "プレビュー"
+ },
+ {
+  "en": "Preview Anim",
+  "ja": "アニメ表示"
+ },
+ {
+  "en": "Preview Particle",
+  "ja": "パーティクル表示"
+ },
+ {
+  "en": "Preview Shaders",
+  "ja": "シェーダー表示"
+ },
+ {
+  "en": "Duration Lines",
+  "ja": "時間の線"
+ },
+ {
+  "en": "Effect Lines",
+  "ja": "効果の線"
+ },
+ {
+  "en": "Position Lines",
+  "ja": "位置の線"
+ },
+ {
+  "en": "BPM Lines",
+  "ja": "BPM線"
+ },
+ {
+  "en": "Ignore Damage",
+  "ja": "ダメージ無効"
+ },
+ {
+  "en": "Hide Invisible",
+  "ja": "非表示を隠す"
+ },
+ {
+  "en": "Level Complete!",
+  "ja": "レベルクリア！"
+ },
+ {
+  "en": "Practice Complete!",
+  "ja": "練習クリア！"
+ },
+ {
+  "en": "Secret Coins",
+  "ja": "シークレットコイン"
+ },
+ {
+  "en": "More Games",
+  "ja": "他のゲーム"
+ },
+ {
+  "en": "Low Detail Mode",
+  "ja": "低画質モード"
+ },
+ {
+  "en": "Fullscreen",
+  "ja": "全画面"
+ },
+ {
+  "en": "Apply",
+  "ja": "適用"
+ },
+ {
+  "en": "Advanced",
+  "ja": "詳細設定"
+ },
+ {
+  "en": "Borderless",
+  "ja": "枠なし"
+ },
+ {
+  "en": "Vertical Sync",
+  "ja": "垂直同期"
+ },
+ {
+  "en": "Gameplay",
+  "ja": "ゲームプレイ"
+ },
+ {
+  "en": "Practice Settings",
+  "ja": "練習の設定"
+ },
+ {
+  "en": "Keys",
+  "ja": "キー"
+ },
+ {
+  "en": "Flip 2-Player Controls",
+  "ja": "2人操作を左右反転"
+ },
+ {
+  "en": "Always Limit Controls",
+  "ja": "操作範囲を常に制限"
+ },
+ {
+  "en": "Swap Jump Controls",
+  "ja": "ジャンプ操作を入れ替え"
+ },
+ {
+  "en": "Flip Pause Button",
+  "ja": "ポーズボタンを反対側に"
+ },
+ {
+  "en": "Load Songs to Memory",
+  "ja": "曲をメモリに読み込む"
+ },
+ {
+  "en": "Higher Audio Quality",
+  "ja": "高音質"
+ },
+ {
+  "en": "Smooth Fix",
+  "ja": "滑らか補正"
+ },
+ {
+  "en": "Move Optimization",
+  "ja": "移動の最適化"
+ },
+ {
+  "en": "Increase Max Levels",
+  "ja": "保存数の上限を増やす"
+ },
+ {
+  "en": "Disable Explosion Shake",
+  "ja": "爆発の揺れをオフ"
+ },
+ {
+  "en": "Show Cursor In-Game",
+  "ja": "プレイ中にカーソル表示"
+ },
+ {
+  "en": "Disable Song Alert",
+  "ja": "曲の通知をオフ"
+ },
+ {
+  "en": "Disable Thumbstick",
+  "ja": "スティックを無効"
+ },
+ {
+  "en": "Save Gauntlet Levels",
+  "ja": "ガントレットを保存"
+ },
+ {
+  "en": "Quick Checkpoints",
+  "ja": "素早いチェックポイント"
+ },
+ {
+  "en": "Disable High Object Alert",
+  "ja": "多数オブジェクト警告オフ"
+ },
+ {
+  "en": "Percent",
+  "ja": "パーセント"
+ },
+ {
+  "en": "Attempts",
+  "ja": "挑戦回数"
+ },
+ {
+  "en": "Jumps",
+  "ja": "ジャンプ回数"
+ },
+ {
+  "en": "Time",
+  "ja": "時間"
+ }
+]
